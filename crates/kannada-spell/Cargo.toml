@@ -1,0 +1,27 @@
+[package]
+name = "kannada-spell"
+description = "A fast, morphology-aware Kannada spell checker and suggestion engine"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+keywords = ["kannada", "spelling", "spellcheck", "morphology", "hunspell"]
+categories = ["text-processing", "internationalization"]
+
+[features]
+default = ["build"]
+# Compiling Hunspell files into a speller, and writing them back.
+build = []
+
+[dependencies]
+kannadi.workspace = true
+fst.workspace = true
+
+[dev-dependencies]
+criterion.workspace = true
+
+[[bench]]
+name = "speller"
+harness = false

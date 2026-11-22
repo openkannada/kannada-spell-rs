@@ -1,0 +1,30 @@
+[workspace]
+resolver = "3"
+members = ["crates/kannada-spell", "crates/kannada-spell-cli", "crates/kannada-spell-wasm"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/openkannada/kannada-spell-rs"
+authors = ["The Open Kannada Authors"]
+
+[workspace.dependencies]
+kannada-spell = { path = "crates/kannada-spell" }
+kannadi = { git = "https://github.com/openkannada/kannadi", rev = "cb39f43ffb36e2f02df9531d07cd4f8b30a76c15", default-features = false }
+fst = "0.4.7"
+clap = { version = "4.6.9", features = ["derive", "env"] }
+anyhow = "1.0.104"
+criterion = { version = "0.8.2", default-features = false, features = ["cargo_bench_support"] }
+wasm-bindgen = "0.2.130"
+js-sys = "0.3.107"
+
+[profile.release]
+lto = true
+codegen-units = 1
+
+[profile.wasm]
+inherits = "release"
+opt-level = 3
+panic = "abort"

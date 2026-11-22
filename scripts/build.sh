@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 The Open Kannada Authors
+# SPDX-License-Identifier: MIT OR Apache-2.0
+#
+# Builds dist/kn_IN.kspell from the committed Hunspell dictionary and word frequencies.
+#   scripts/build.sh [kannada-spell binary]
+set -euo pipefail
+cd "$(dirname "$0")/.."
+bin=${1:-${CARGO_TARGET_DIR:-target}/release/kannada-spell}
+"$bin" build \
+  --aff data/dict/kn_IN.aff \
+  --dic kn_IN=data/dict/kn_IN.dic \
+  --dic wikipedia=data/dict/kn_IN-wikipedia.dic \
+  --counts data/freq/kn-wiki-train.tsv \
+  --out dist/kn_IN.kspell
