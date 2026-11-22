@@ -360,7 +360,7 @@ impl Walk {
             || self.path.last().is_some_and(|&b| {
                 let first = q.alphabet.text(b).chars().next();
                 (0..n).any(|k| {
-                    self.rows[j - 2][k][0].is_finite()
+                    live(self.rows[j - 2][k])
                         && (q.ak_ends[k].0 == first
                             || q.ak_ends.get(k + 1).is_some_and(|e| e.0 == first))
                 })
@@ -555,7 +555,7 @@ mod tests {
 
     #[test]
     fn search_finds_what_distance_allows() {
-        let words = ["ಕನ್ನಡ", "ಕನ್ನಡಿ", "ಮರ", "ಮನೆ", "ಮಾರ", "ಸಂದರ್ಭ", "ಪ್ರದೇಶ"];
+        let words = ["ಕನ್ನಡ", "ಕನ್ನಡಿ", "ಮರ", "ಮನೆ", "ಮಾರ", "ಸಂದರ್ಭ", "ಪ್ರದೇಶ", "ಭಾರತ"];
         let mut sorted: Vec<String> = words
             .iter()
             .flat_map(|w| aksharas(w))
@@ -578,6 +578,7 @@ mod tests {
         let map = fst::Map::new(b.into_inner().unwrap()).unwrap();
         // ಮಕನ್ನಢಿ: a hard edit first, then a confusion that changes a first letter.
         // ಪ್ರೇಶ: a letter dropped that splits 1 akshara of ಪ್ರದೇಶ from 2.
+        // ನಾರ್ತ: a hard edit, then a cheap block edit from 2 rows back (ಭಾರತ).
         for (query, budget) in [
             ("ಮರ", 1.0),
             ("ಕನ್ಣಡ", 1.5),
@@ -585,6 +586,7 @@ mod tests {
             ("ಮ", 2.0),
             ("ಮಕನ್ನಢಿ", 2.0),
             ("ಪ್ರೇಶ", 1.0),
+            ("ನಾರ್ತ", 2.0),
         ] {
             let q = Query::new(&a, query);
             let mut found: Vec<String> = q

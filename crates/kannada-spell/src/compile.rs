@@ -6,7 +6,8 @@
 //! The rules and stems come from Hunspell files because that is the form the Kannada
 //! paradigms already take: kannada-morph writes `kn_IN.aff` and `kn_IN.dic` from its
 //! description of noun and verb inflection. Reading them keeps 1 description of Kannada
-//! inflection, and makes the Hunspell export an exact round trip.
+//! inflection. The Hunspell export gives the same files back, with stems in the
+//! kannadi canonical form.
 
 use std::collections::{BTreeMap, HashMap};
 use std::fmt;
@@ -171,6 +172,9 @@ fn parse_aff(text: &str) -> Result<Aff, CompileError> {
             }
         }
     }
+    if pending.iter().any(|l| !l.trim().is_empty()) {
+        return err("comments after the last suffix rule are not supported");
+    }
     Ok(aff)
 }
 
@@ -226,6 +230,8 @@ pub fn compile(
     let mut entries = Vec::new();
     let mut stems = Vec::new();
     let mut sources = Vec::new();
+    // Hunspell takes a stem from the first word list that has it, so a stem may come from 1 list.
+    let mut stem_source: HashMap<String, usize> = HashMap::new();
     for (source, dic) in dics.iter().enumerate() {
         sources.push(dic.name.to_string());
         for (n, line) in dic.text.lines().enumerate() {
@@ -252,6 +258,11 @@ pub fn compile(
             let stem = key(&strip_ignored(word));
             if stem.is_empty() {
                 continue;
+            }
+            if *stem_source.entry(stem.clone()).or_insert(source) != source {
+                return err(format!(
+                    "{stem} is in more than 1 word list; Hunspell would use only the first"
+                ));
             }
             entries.push(Entry {
                 flagset,
@@ -571,6 +582,33 @@ mod tests {
     }
 
     #[test]
+    fn rejects_ids_out_of_range() {
+        let s = compile(
+            AFF,
+            &[DicSource {
+                name: "test",
+                text: DIC,
+            }],
+            None,
+            Options::default(),
+        )
+        .unwrap();
+        let mut bad_source = s.parts().clone();
+        bad_source.entries[0].source = 9;
+        assert!(Speller::from_parts(bad_source).is_err());
+        let mut bad_flag = s.parts().clone();
+        bad_flag.flagsets.push(vec![99]);
+        assert!(Speller::from_parts(bad_flag).is_err());
+        let mut bad_akshara = s.parts().clone();
+        bad_akshara.forms = fst::Map::from_iter([(vec![0xff, 0xff], 1u64)])
+            .unwrap()
+            .into_fst()
+            .into_inner();
+        assert!(Speller::from_parts(bad_akshara).is_err());
+        assert!(Speller::from_parts(s.parts().clone()).is_ok());
+    }
+
+    #[test]
     fn rejects_unsupported_affix_files() {
         let dics = [DicSource {
             name: "t",
@@ -587,6 +625,18 @@ mod tests {
             )
             .is_err()
         );
+        assert!(compile(&format!("{AFF}# end\n"), &dics, None, Options::default()).is_err());
+        let twice = [
+            DicSource {
+                name: "a",
+                text: DIC,
+            },
+            DicSource {
+                name: "b",
+                text: "1\nಮರ/Na po:n\n",
+            },
+        ];
+        assert!(compile(AFF, &twice, None, Options::default()).is_err());
         let unknown = [DicSource {
             name: "t",
             text: "1\nಮರ/Zz\n",

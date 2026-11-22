@@ -63,6 +63,7 @@ pub struct Suggestion {
 }
 
 const MAX_AKSHARAS: usize = 30;
+const MAX_AKSHARA_CHARS: usize = 10;
 
 impl Speller {
     /// Up to `limit` corrections for `word`, best first; none when it is correct.
@@ -80,8 +81,15 @@ impl Speller {
     /// Every candidate for `word` under `tuning`, ranked.
     pub fn suggest_with(&self, word: &str, tuning: &Tuning) -> Vec<Suggestion> {
         let k = key(word);
-        let n = aksharas(&k).len();
-        if n == 0 || n > MAX_AKSHARAS {
+        let aks = aksharas(&k);
+        let n = aks.len();
+        // No real akshara is longer than about 8 characters; longer ones would make the
+        // list of cheap variants explode.
+        if n == 0
+            || n > MAX_AKSHARAS
+            || aks.iter().any(|a| a.chars().count() > MAX_AKSHARA_CHARS)
+            || !k.chars().any(crate::text::is_letter)
+        {
             return Vec::new();
         }
         let budget = if n <= 2 {
@@ -193,6 +201,17 @@ impl Speller {
                 .total_cmp(&b.score)
                 .then_with(|| a.word.cmp(&b.word))
         });
+        // A sign typed twice in a word that is otherwise right: the fix is the word itself.
+        if crate::text::has_doubled_mark(word) && self.check_key(&k) {
+            out.insert(
+                0,
+                Suggestion {
+                    word: k,
+                    cost: 0.0,
+                    score: f64::NEG_INFINITY,
+                },
+            );
+        }
         out
     }
 
@@ -386,6 +405,23 @@ mod tests {
         let s = speller();
         assert_eq!(s.suggest("ಮನೇ", 1), ["ಮನೆ"]);
         assert_eq!(s.suggest("ಸಾರ", 1), ["ಸರ"]);
+    }
+
+    #[test]
+    fn a_doubled_sign_is_wrong_and_its_fix_comes_first() {
+        let s = speller();
+        assert!(!s.check("ಮರಗಳಲ್ಲಿಿ"));
+        assert_eq!(s.suggest("ಮರಗಳಲ್ಲಿಿ", 1), ["ಮರಗಳಲ್ಲಿ"]);
+        assert_eq!(s.check_text("ಮರ ಮರಗಳಲ್ಲಿಿ").len(), 1);
+    }
+
+    #[test]
+    fn odd_input_returns_quickly_with_nothing() {
+        let s = speller();
+        let started = std::time::Instant::now();
+        assert!(s.suggest(&format!("{}ಕ", "ಕ್".repeat(40)), 5).is_empty());
+        assert!(s.suggest("😀", 5).is_empty());
+        assert!(started.elapsed().as_secs() < 2);
     }
 
     #[test]

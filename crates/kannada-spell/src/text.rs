@@ -40,6 +40,11 @@ pub fn is_word_char(c: char) -> bool {
                 | '\u{0CD5}'
                 | '\u{0CD6}'
                 | '\u{0CF3}'
+                | '\u{0C81}'
+                | '\u{0CBD}'
+                | '\u{0CDD}'
+                | '\u{0CF1}'
+                | '\u{0CF2}'
                 | ZWNJ
                 | ZWJ
         )
@@ -61,6 +66,24 @@ pub fn key(word: &str) -> String {
         .chars()
         .filter(|&c| c != ZWNJ && c != ZWJ)
         .collect()
+}
+
+/// True when a sign is typed twice in a row (ಮರಗಳಲ್ಲಿಿ), joiners aside. The canonical form
+/// keeps 1 copy, but the text the writer sees still has both, drawn on a dotted circle.
+pub fn has_doubled_mark(word: &str) -> bool {
+    let mut previous = None;
+    for c in word.chars().filter(|&c| c != ZWNJ && c != ZWJ) {
+        let mark = is_vowel_sign(c)
+            || matches!(
+                c,
+                VIRAMA | ANUSVARA | '\u{0C83}' | '\u{0CBC}' | '\u{0CD5}' | '\u{0CD6}'
+            );
+        if mark && previous == Some(c) {
+            return true;
+        }
+        previous = Some(c);
+    }
+    false
 }
 
 /// True when every sign in `word` sits where Kannada script allows it.
@@ -174,6 +197,19 @@ mod tests {
         assert_eq!(key("ಕನ್\u{200C}ನಡ"), "ಕನ್ನಡ");
         assert_eq!(key("ಕೆ\u{0CD5}ರಿ"), "ಕೇರಿ");
         assert_eq!(key("ಮರ"), "ಮರ");
+    }
+
+    #[test]
+    fn finds_doubled_marks() {
+        assert!(has_doubled_mark("ಮರಗಳಲ್ಲಿಿ"));
+        assert!(has_doubled_mark("ಮರ್\u{200C}್"));
+        assert!(!has_doubled_mark("ಮರಗಳಲ್ಲಿ"));
+        assert!(!has_doubled_mark("ಕಿ\u{0CD5}ರ್ತಿ"));
+    }
+
+    #[test]
+    fn keeps_rare_signs_inside_words() {
+        assert_eq!(words("ಸೋಽಹಂ"), ["ಸೋಽಹಂ"]);
     }
 
     #[test]

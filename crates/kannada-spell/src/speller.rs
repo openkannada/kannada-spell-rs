@@ -18,7 +18,7 @@ use fst::raw::Output;
 
 use crate::alphabet::Alphabet;
 use crate::format::{FormatError, Reader, Writer};
-use crate::text::key;
+use crate::text::{has_doubled_mark, key};
 
 const MAGIC: &[u8] = b"KSPELL\x01";
 
@@ -218,13 +218,37 @@ impl Speller {
         {
             return Err(bad("lexicon out of range"));
         }
-        let mut bad_value = false;
+        let n_ids = parts.alphabet.len();
+        let known = |k: &[u8]| {
+            k.len().is_multiple_of(2)
+                && k.as_chunks::<2>()
+                    .0
+                    .iter()
+                    .all(|&p| usize::from(u16::from_be_bytes(p)) < n_ids)
+        };
         let mut stream = bases.stream();
-        while let Some((_, v)) = fst::Streamer::next(&mut stream) {
-            bad_value |= v as usize + 1 >= parts.post_start.len().max(1);
+        while let Some((k, v)) = fst::Streamer::next(&mut stream) {
+            if v as usize + 1 >= parts.post_start.len().max(1) || !known(k) {
+                return Err(bad("base out of range"));
+            }
         }
-        if bad_value {
-            return Err(bad("base without postings"));
+        let mut stream = forms.stream();
+        while let Some((k, _)) = fst::Streamer::next(&mut stream) {
+            if !known(k) {
+                return Err(bad("counted word out of range"));
+            }
+        }
+        if parts
+            .entries
+            .iter()
+            .any(|e| usize::from(e.source) >= parts.sources.len().max(1))
+            || parts
+                .flagsets
+                .iter()
+                .flatten()
+                .any(|&f| usize::from(f) >= parts.flags.len())
+        {
+            return Err(bad("entry out of range"));
         }
         Ok(Self {
             alphabet,
@@ -393,10 +417,11 @@ impl Speller {
         self.user.insert(key(word));
     }
 
-    /// True when the word is spelled correctly: it is a user's word or it analyzes.
+    /// True when the word is spelled correctly: it is a user's word or it analyzes, and
+    /// it has no sign typed twice.
     pub fn check(&self, word: &str) -> bool {
         let k = key(word);
-        self.user.contains(&k) || self.check_key(&k)
+        !has_doubled_mark(word) && (self.user.contains(&k) || self.check_key(&k))
     }
 
     /// [`Speller::check`] for a word already in key form.

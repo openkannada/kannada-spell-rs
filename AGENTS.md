@@ -46,7 +46,7 @@ data/eval/                   the test set of misspellings
 ## Rules
 
 - Inflection is described once, in kannada-spell. Do not edit `data/dict/`; change the paradigms there, rebuild, and copy the new files here with their commit in NOTICE.md.
-- The engine must accept exactly what Hunspell accepts with the same files. `scripts/agreement.sh` checks it.
+- The engine must accept exactly what Hunspell accepts with the files `kannada-spell export` writes; `scripts/agreement.sh` checks it. Those files differ from `data/dict/` only in stems normalized on the way in (`scripts/export-check.sh`). The engine also rejects a sign typed twice, which normalization would otherwise hide.
 - Every behavior change gets a test. For each new rule, remove it, confirm a test fails, then restore it. Run each such check on a scratch copy, under a timeout.
 - Tune on `data/build/typos-dev.tsv` (made from the training split with `kannada-spell typos --from <train counts> --seed 2`), never on `data/eval/typos-test.tsv` or the held-out counts.
 - Never put Alar entries (ODbL) and Wikipedia-derived entries (CC BY) in the same file in the repository. The compiled speller merges them and is a build output, ODbL as a whole.

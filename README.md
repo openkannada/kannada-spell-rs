@@ -22,7 +22,7 @@ All tests use text the speller was not built from: every 10th article of the Kan
 
 ### Coverage
 
-The share of running words accepted. The engine accepts exactly what Hunspell accepts with the same kannada-spell files, so their rows are equal; the gain over the dictionaries Linux and LibreOffice users have today comes from the paradigms, not from this engine.
+The share of running words accepted. The engine and Hunspell accept the same words from the same kannada-spell files (they differ only on forms of 6 stems the engine normalizes), so their rows are equal; the gain over the dictionaries Linux and LibreOffice users have today comes from the paradigms, not from this engine.
 
 | Checker | Wikipedia, held out: tokens | types seen 5+ times | Wikisource: tokens | types seen 5+ times |
 | --- | --- | --- | --- | --- |
@@ -83,7 +83,7 @@ What each part adds, on the confusion-model set:
 | Without the walk of counted words | 93.5% | 96.2% |
 | Without frequency ranking | 91.8% | 97.8% |
 
-The counted-word walk alone does most of the work; the 2 morphology-aware sources rescue inflected forms too rare to be counted. The tests also ablate every rule of the distance and the search: removing any of 17 rules makes a test fail.
+The counted-word walk alone does most of the work; the 2 morphology-aware sources rescue inflected forms too rare to be counted. The tests also ablate each rule of the distance, the search and the compiler: removing any of 23 rules makes a test fail.
 
 ### Speed
 
@@ -96,7 +96,15 @@ The counted-word walk alone does most of the work; the 2 morphology-aware source
 | Load the 5.5 MB speller | 50 to 70 ms |
 | WebAssembly in Node 24: check, suggest, load | 4.7 µs, 18 ms, 96 ms |
 
-Checking is far under the 1 ms goal. Suggesting is not yet under 10 ms in these measurements. They were taken on a 10-core Apple Silicon Mac shared with other jobs, at load averages of 35 to 140, where timings varied by 2 times from run to run; an idle machine has not been measured. Hunspell with the same files took 10 to 84 ms per suggestion in the same runs.
+These were taken on a 10-core Apple Silicon Mac shared with other jobs, at load averages of 35 to 140, where timings varied by 2 times from run to run. Hunspell with the same files took 10 to 84 ms per suggestion in the same runs. The CI job measures on a GitHub-hosted Ubuntu runner with nothing else running (`scripts/speed-check.sh`, 300 test misspellings):
+
+| On the CI runner | Mean | Median | p95 |
+| --- | --- | --- | --- |
+| Check | 2.5 µs | 1.9 µs | 5.4 µs |
+| Suggest | 10.9 ms | 8.2 ms | 25.5 ms |
+| Suggest, WebAssembly in Node | 11.9 ms | | |
+
+Checking is far under the 1 ms goal. Suggesting meets the 10 ms goal for the median word but not on average: long words with many possible suffix splits take 20 ms and more.
 
 ### Size
 
@@ -116,7 +124,7 @@ The stems, their inflection classes and the suffix rules come from [kannada-spel
 
 Each stem is stored in a finite-state map (the [`fst`](https://crates.io/crates/fst) crate) under every base a rule makes of it: ಕಾಡು is stored as ಕಾಡು and, for the suffixes that drop its ು, as ಕಾಡ. The suffixes are in a second map, keyed by their bytes reversed, so 1 pass over the end of a word finds every suffix it could end in. A word is checked by trying each such split: is the rest a stored base, and does a rule of that stem's class join them? The answer comes with its reading (ಮರ+n+pl+loc), and `kannada-spell analyze` prints every reading.
 
-Words are looked up in the [kannadi](https://github.com/openkannada/kannadi) canonical form ([NORMALIZATION.md](https://github.com/openkannada/kannadi/blob/main/NORMALIZATION.md)) without zero-width joiners, so a word typed with a joiner, with a vowel sign in 2 parts or with a mark doubled is not flagged.
+Words are looked up in the [kannadi](https://github.com/openkannada/kannadi) canonical form ([NORMALIZATION.md](https://github.com/openkannada/kannadi/blob/main/NORMALIZATION.md)) without zero-width joiners, so a word typed with a joiner or with a vowel sign in 2 parts is not flagged. A sign typed twice (ಮರಗಳಲ್ಲಿಿ) is flagged, because the writer sees it drawn on a dotted circle, and the word without it is the first suggestion.
 
 The maps store words as aksharas, not code points: every akshara (ಕ, ನ್ನ, ಸ್ತ್ರೀ) has a 16-bit id, 4,887 in all, and a word is its ids, 2 bytes each. The ids are sorted, so the aksharas that start with 1 letter have neighboring ids.
 
