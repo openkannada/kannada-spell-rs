@@ -14,7 +14,7 @@ The full license texts are in `LICENSES/`. The Alar entries and the Wikipedia wo
 
 ## The compiled speller
 
-`kannada-spell build` compiles the affix file, both word lists and the frequencies into 1 file, `dist/kn_IN.kspell`. It is a database derived from Alar, so the file as a whole is licensed under the ODbL 1.0, with credit to both Alar and Kannada Wikipedia. CC BY 4.0 allows the Wikipedia words and counts to be shared this way, as long as the credit is kept. The compiled file is a build output and is not stored in the repository. Anyone who ships it, for example to a web page, ships these notices with it:
+`kannada-spell build` compiles the affix file, both word lists and the frequencies into 1 file, `dist/kn_IN.kspell`. It is a database derived from Alar, so the file as a whole is licensed under the ODbL 1.0, with credit to both Alar and Kannada Wikipedia. CC BY 4.0 allows the Wikipedia words and counts to be shared this way, as long as the credit is kept. The same holds for `dist/kn_IN-web.kspell`, the smaller build for web pages. Both are build outputs and are not stored in the repository. Anyone who ships it, for example to a web page, ships these notices with it:
 
 > Contains information from Alar by V. Krishna (https://alar.ink), made available under the Open Database License 1.0 (https://opendatacommons.org/licenses/odbl/1-0/).
 

@@ -18,7 +18,7 @@ $ kannada-spell analyze ಮರಗಳಲ್ಲಿ ಬಂದಿದ್ದಾರೆ
 
 ## Results
 
-All tests use text the speller was not built from: every 10th article of the Kannada Wikipedia dump of 1 November 2026 (the dictionary and the frequencies come from the other 9), and Kannada Wikisource. Hunspell 1.7.6 runs the comparison dictionaries.
+[BENCHMARK.md](BENCHMARK.md) describes the method in full, so others can rerun it on their own checker. All tests use text the speller was not built from: every 10th article of the Kannada Wikipedia dump of 1 November 2026 (the dictionary and the frequencies come from the other 9), and Kannada Wikisource. Hunspell 1.7.6 runs the comparison dictionaries.
 
 ### Coverage
 
@@ -39,13 +39,13 @@ Each set pairs a correct held-out word with 1 misspelling of it. A checker is sc
 
 | Set | Checker | Misspellings accepted | First | Top 5 |
 | --- | --- | --- | --- | --- |
-| Confusion-model typos, 3,300 (`data/eval/typos-test.tsv`) | This engine | 2.2% | **95.5%** | **98.6%** |
+| Confusion-model typos, 3,300 (`data/eval/typos-test.tsv`) | This engine | 2.2% | **95.4%** | **98.6%** |
 | | Hunspell, same files | 2.2% | 80.2% | 91.8% |
 | | `hunspell-kn` 1.0.3 | 0.1% | 46.9% | 53.6% |
 | kannada-spell's confusions, 5,000 | This engine | 3.7% | **99.8%** | **100.0%** |
 | | Hunspell, same files | 3.7% | 81.7% | 97.5% |
 | | `hunspell-kn` 1.0.3 | 0.2% | 70.8% | 84.4% |
-| kannada-spell's typing slips, 5,000 | This engine | 3.6% | **85.8%** | **98.0%** |
+| kannada-spell's typing slips, 5,000 | This engine | 3.6% | **85.7%** | **98.0%** |
 | | Hunspell, same files | 3.6% | 70.2% | 95.8% |
 | | `hunspell-kn` 1.0.3 | 0.1% | 76.6% | 87.3% |
 
@@ -60,9 +60,9 @@ The confusion-model set has 300 misspellings of each of 11 kinds, made by `kanna
 | Sibilants | ಹೆಶರಿಸಲಾಯಿತು | 98.9% / 100.0% | 89.7% / 100.0% | 54.9% / 58.2% |
 | Retroflex and dental | ಹಿಡಿಡುಕೊಂಡರು | 100.0% / 100.0% | 64.6% / 92.8% | 51.6% / 67.0% |
 | Anusvara and nasal | ಸಮ್ದರ್ಶನ | 100.0% / 100.0% | 100.0% / 100.0% | 41.2% / 44.5% |
-| ೃ and ರು | ಅದರುಷ್ಟ | 97.8% / 100.0% | 91.4% / 92.4% | 15.5% / 16.6% |
+| ೃ and ರು | ಅದರುಷ್ಟ | 97.3% / 100.0% | 91.4% / 92.4% | 15.5% / 16.6% |
 | Arkavattu dropped or moved | ನಿಮಾಣದಲ್ಲಿ, ಧಮ್ರ | 98.4% / 99.5% | 69.9% / 79.2% | 57.7% / 62.1% |
-| Typing slip | ಔಷಧಧ | 81.7% / 95.0% | 67.2% / 93.3% | 58.2% / 69.2% |
+| Typing slip | ಔಷಧಧ | 81.1% / 95.0% | 67.2% / 93.3% | 58.2% / 69.2% |
 | 2 errors | ಉಳಿದುಕೊಮ್ಢು | 75.0% / 90.2% | 45.1% / 52.7% | 25.4% / 26.5% |
 
 ZWJ and ZWNJ are not a kind here: the engine normalizes them away (and Hunspell's `IGNORE` drops them), so a joiner never makes a word wrong.
@@ -77,13 +77,13 @@ What each part adds, on the confusion-model set:
 
 | Variant | First | Top 5 |
 | --- | --- | --- |
-| Everything | 95.5% | 98.6% |
-| Without the stem walk that keeps the suffix | 95.1% | 98.0% |
-| Without the suffixes of a known stem | 95.3% | 98.2% |
+| Everything | 95.4% | 98.6% |
+| Without the stem walk that keeps the suffix | 95.0% | 98.0% |
+| Without the suffixes of a known stem | 95.2% | 98.2% |
 | Without the walk of counted words | 93.5% | 96.2% |
 | Without frequency ranking | 91.8% | 97.8% |
 
-The counted-word walk alone does most of the work; the 2 morphology-aware sources rescue inflected forms too rare to be counted. The tests also ablate each rule of the distance, the search and the compiler: removing any of 25 rules makes a test fail.
+The counted-word walk alone does most of the work; the 2 morphology-aware sources rescue inflected forms too rare to be counted. The tests also ablate each rule of the distance, the search and the compiler: removing any of 28 rules makes a test fail.
 
 ### Speed
 
@@ -93,7 +93,7 @@ The counted-word walk alone does most of the work; the 2 morphology-aware source
 | Check, criterion, 5 correct words | 17 µs for all 5 |
 | Suggest, per misspelling, the 2,000 scored | 13 to 28 ms mean, 12 to 17 ms median, 56 to 85 ms p95, across runs |
 | Suggest, criterion, single words | 8 ms (ವಿರುದ್ದ) to 24 ms (ವಿಶ್ವವಿದ್ಯಾಲಯಧಲ್ಲಿ) |
-| Load the 5.5 MB speller | 50 to 70 ms |
+| Load the speller | 50 to 70 ms |
 | WebAssembly in Node 24: check, suggest, load | 4.7 µs, 18 ms, 96 ms |
 
 These were taken on a 10-core Apple Silicon Mac shared with other jobs, at load averages of 35 to 140, where timings varied by 2 times from run to run. Hunspell with the same files took 10 to 84 ms per suggestion in the same runs. The CI job measures on a GitHub-hosted Ubuntu runner with nothing else running (`scripts/speed-check.sh`, 300 test misspellings; these figures are from commit b54590f, before the last fix to the search, which finds a few more candidates):
@@ -108,13 +108,14 @@ Checking is far under the 1 ms goal. Suggesting meets the 10 ms goal for the med
 
 ### Size
 
-| File | Size | Gzipped |
-| --- | --- | --- |
-| `kannada_spell_wasm_bg.wasm` | 368 KB | 165 KB |
-| `kannada_spell_wasm.js` | 13 KB | 3 KB |
-| `kn_IN.kspell`, the speller | 5.5 MB | 2.6 MB |
+| File | Size | Gzipped | Brotli |
+| --- | --- | --- | --- |
+| `kannada_spell_wasm_bg.wasm` | 372 KB | 166 KB | |
+| `kannada_spell_wasm.js` | 14 KB | 4 KB | |
+| `kn_IN.kspell`, the full speller | 5.1 MB | 2.2 MB | 1.95 MB |
+| `kn_IN-web.kspell`, for the web | 4.4 MB | 1.8 MB | 1.55 MB |
 
-The speller holds the stems and their bases (186,606 keys), the rules, and 218,805 counted words with their frequencies (1.6 MB).
+A speller holds the stems and their bases (186,606 keys, about 0.8 MB gzipped), the rules, and the counted words with their frequencies. The full speller counts the 218,805 correct words seen 3 or more times; the web speller only the 108,624 seen 10 or more times. On the sets above the web speller scores within 0.2 points of the full one: 95.2% and 98.5% on the confusion-model typos, 99.8% and 100.0% on the confusions, 85.8% and 98.0% on the slips. Frequencies are stored as powers of 1.25, which costs nothing measurable; powers of 2 saved 45 KB and cost 0.5 points.
 
 ## How it works
 
@@ -164,7 +165,7 @@ Every candidate is a word the speller accepts. They are ranked by edit cost plus
 
 ```sh
 cargo install --path crates/kannada-spell-cli
-scripts/build.sh                                   # dist/kn_IN.kspell, about 5.5 MB
+scripts/build.sh                                   # dist/kn_IN.kspell and the smaller dist/kn_IN-web.kspell
 kannada-spell check ಮರಗಳಲ್ಲಿ ಮರಗಳಲ್ಲೀ             # ok, wrong
 kannada-spell check < text.txt                     # byte offsets and each misspelled word
 kannada-spell suggest --limit 5 ಮರಗಳಲ್ಲೀ
@@ -196,16 +197,18 @@ scripts/wasm.sh                                    # dist/wasm/: kannada_spell_w
 ```js
 import init, { Speller } from "./kannada_spell_wasm.js";
 await init();
-const speller = Speller.load(new Uint8Array(await (await fetch("kn_IN.kspell")).arrayBuffer()));
+const file = `kn_IN-web.v${Speller.formatVersion()}.kspell`; // serve the file under its format version
+const speller = Speller.load(new Uint8Array(await (await fetch(file)).arrayBuffer()));
 speller.check("ಮರಗಳಲ್ಲಿ");              // true
 speller.suggest("ಮರಗಳಲ್ಲೀ", 5);          // ["ಮರಗಳಲ್ಲಿ", ...]
 speller.analyze("ಮರಗಳಲ್ಲಿ");             // [{ lemma: "ಮರ", pos: "n", tags: "+pl+loc" }]
 speller.checkText(text);                 // [{ start, end, word }], offsets in UTF-16 units for String.slice
 speller.addWord("ಕನ್ನಡಿಗ");              // accept a word for this session
+speller.addWords(savedWords);            // accept a saved list at once
 speller.free();
 ```
 
-`node scripts/wasm-smoke.mjs` checks this API in Node. The speller file ships next to the page and is under the ODbL 1.0 as a whole; see [DATA-LICENSE.md](DATA-LICENSE.md).
+`checkText` checks only Kannada words: a run of Kannada joined to a digit or a Latin letter (2020ರ, ಮರabc) is skipped. It returns no suggestions; ask `suggest` when a mark is opened. `Speller.load` fails with a clear message when the file's format version differs from the module's. The module touches no DOM, so it runs the same way in a module Web Worker, which keeps `checkText` on a long document off the typing thread. `node scripts/wasm-smoke.mjs` checks this API in Node. The speller file ships next to the page and is under the ODbL 1.0 as a whole; see [DATA-LICENSE.md](DATA-LICENSE.md).
 
 ### Hunspell
 

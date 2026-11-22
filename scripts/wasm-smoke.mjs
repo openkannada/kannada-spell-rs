@@ -9,7 +9,8 @@ import { initSync, Speller } from "../dist/wasm/kannada_spell_wasm.js";
 
 initSync({ module: readFileSync(new URL("../dist/wasm/kannada_spell_wasm_bg.wasm", import.meta.url)) });
 const started = performance.now();
-const speller = Speller.load(readFileSync(new URL("../dist/kn_IN.kspell", import.meta.url)));
+const file = process.argv[2] ?? "../dist/kn_IN.kspell";
+const speller = Speller.load(readFileSync(new URL(file, import.meta.url)));
 const loadMs = performance.now() - started;
 
 assert.equal(speller.check("ಮರಗಳಲ್ಲಿ"), true);
@@ -42,6 +43,9 @@ assert.ok(first / pairs.length > 0.8, `first suggestion right for ${first} of ${
 
 speller.addWord("ಮರಗಳಲ್ಲೀ");
 assert.equal(speller.check("ಮರಗಳಲ್ಲೀ"), true);
+speller.addWords(["ಮನೆಗಳಲ್ಲೀ", "ಕಾಡಿನಲ್ಲೀ"]);
+assert.deepEqual(speller.checkText("ಮನೆಗಳಲ್ಲೀ ಕಾಡಿನಲ್ಲೀ ಮರabc"), []);
+assert.equal(Speller.formatVersion(), 2);
 speller.free();
 
 console.log(

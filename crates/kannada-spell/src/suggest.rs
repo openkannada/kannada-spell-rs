@@ -119,7 +119,12 @@ impl Speller {
         if tuning.forms {
             for hit in q.search(self.forms.as_fst(), budget) {
                 let cand = self.alphabet().decode_ids(&hit.ids);
-                offer(cand, Some(hit.cost), None, Some(hit.value as f64));
+                offer(
+                    cand,
+                    Some(hit.cost),
+                    None,
+                    Some(crate::speller::level_count(hit.value)),
+                );
             }
         }
 
@@ -417,6 +422,20 @@ mod tests {
         assert!(!s.check("ಮರಗಳಲ್ಲಿಿ"));
         assert_eq!(s.suggest("ಮರಗಳಲ್ಲಿಿ", 1), ["ಮರಗಳಲ್ಲಿ"]);
         assert_eq!(s.check_text("ಮರ ಮರಗಳಲ್ಲಿಿ").len(), 1);
+    }
+
+    #[test]
+    fn check_text_skips_mixed_tokens_and_knows_added_words() {
+        let mut s = speller();
+        let found = |s: &Speller, t: &str| {
+            s.check_text(t)
+                .into_iter()
+                .map(|m| m.word)
+                .collect::<Vec<_>>()
+        };
+        assert_eq!(found(&s, "ಮರಕ abc ಮರಕabc 2020ಮರಕ ಮರಕ."), ["ಮರಕ", "ಮರಕ"]);
+        s.add_words(["ಮರಕ", "ಖರಕ"]);
+        assert!(found(&s, "ಮರಕ ಖರಕ").is_empty());
     }
 
     #[test]

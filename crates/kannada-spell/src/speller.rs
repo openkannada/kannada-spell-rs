@@ -20,7 +20,23 @@ use crate::alphabet::Alphabet;
 use crate::format::{FormatError, Reader, Writer};
 use crate::text::{has_doubled_mark, key};
 
-const MAGIC: &[u8] = b"KSPELL\x01";
+const MAGIC: &[u8] = b"KSPELL";
+/// The version of the speller file format. A build reads only files of its own version.
+pub const FORMAT_VERSION: u8 = 2;
+
+/// Counted words store their frequency as a level: the count rounded to a power of this.
+/// Ranking needs only its logarithm, and small levels keep the map small.
+const LEVEL_BASE: f64 = 1.25;
+
+/// The level stored for a count.
+pub(crate) fn count_level(n: u64) -> u64 {
+    ((n.max(1) as f64).ln() / LEVEL_BASE.ln()).round() as u64
+}
+
+/// The count a level stands for.
+pub(crate) fn level_count(level: u64) -> f64 {
+    LEVEL_BASE.powi(i32::try_from(level).unwrap_or(i32::MAX))
+}
 
 /// 1 suffix rule: drop `strip` from the end of a stem of class `flag` and add `add`,
 /// when the stem ends as `cond` says.
@@ -266,7 +282,14 @@ impl Speller {
     /// Loads a speller file made by [`Speller::to_bytes`].
     pub fn from_bytes(data: &[u8]) -> Result<Self, FormatError> {
         let mut r = Reader::new(data);
-        r.tag(MAGIC)?;
+        r.tag(MAGIC)
+            .map_err(|_| FormatError("not a kannada-spell speller file".into()))?;
+        let version = r.byte()?;
+        if version != FORMAT_VERSION {
+            return Err(FormatError(format!(
+                "the speller file has format version {version}, and this build reads version {FORMAT_VERSION}; build the file and the program from the same release"
+            )));
+        }
         let header = r.str()?.to_string();
         let sources = r.strs()?;
         let alphabet = r.strs()?;
@@ -327,7 +350,7 @@ impl Speller {
             .collect();
         let bases = r.bytes()?.to_vec();
         let post_start = deltas(r.uints()?);
-        let post_entry: Vec<u32> = r.uints()?;
+        let post_entry = undelta(r.uints()?)?;
         let post_strip: Vec<u16> = r.uints()?;
         let forms = r.bytes()?.to_vec();
         let add_freq = r.uints()?;
@@ -358,6 +381,7 @@ impl Speller {
         let p = &self.parts;
         let mut w = Writer::default();
         w.0.extend_from_slice(MAGIC);
+        w.0.push(FORMAT_VERSION);
         w.str(&p.header);
         w.strs(&p.sources);
         w.strs(&p.alphabet);
@@ -396,7 +420,13 @@ impl Speller {
             prev = s;
             d.into()
         }));
-        w.uints(p.post_entry.iter().map(|&e| e.into()));
+        // Entries come in nearly the same order as their bases, so the steps are small.
+        let mut prev = 0i64;
+        w.uints(p.post_entry.iter().map(|&e| {
+            let d = i64::from(e) - prev;
+            prev = i64::from(e);
+            ((d << 1) ^ (d >> 63)) as u64
+        }));
         w.uints(p.post_strip.iter().map(|&s| s.into()));
         w.bytes(&p.forms);
         w.uints(p.add_freq.iter().map(|&f| f.into()));
@@ -568,8 +598,8 @@ impl Speller {
     /// How often `word` occurs in the training text, or an estimate from its stem and
     /// suffix when it is too rare to be listed.
     pub(crate) fn frequency(&self, word: &str, split: Option<Split>) -> f64 {
-        if let Some(n) = self.alphabet.encode(word).and_then(|k| self.forms.get(k)) {
-            return n as f64;
+        if let Some(level) = self.alphabet.encode(word).and_then(|k| self.forms.get(k)) {
+            return level_count(level);
         }
         let Some(s) = split else { return 0.0 };
         let total = self.parts.total.max(1) as f64;
@@ -579,6 +609,18 @@ impl Speller {
         });
         0.1 * stem * suffix / total
     }
+}
+
+/// Reads zigzag-coded steps back into values.
+fn undelta(steps: Vec<u64>) -> Result<Vec<u32>, FormatError> {
+    let mut prev = 0i64;
+    steps
+        .into_iter()
+        .map(|z| {
+            prev += ((z >> 1) as i64) ^ -((z & 1) as i64);
+            u32::try_from(prev).map_err(|_| FormatError("posting out of range".into()))
+        })
+        .collect()
 }
 
 fn deltas(list: Vec<u32>) -> Vec<u32> {

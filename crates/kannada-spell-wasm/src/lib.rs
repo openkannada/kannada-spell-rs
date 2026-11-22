@@ -12,6 +12,8 @@
 //! speller.suggest("ಮರಗಳಲ್ಲೀ", 5);      // ["ಮರಗಳಲ್ಲಿ", ...]
 //! speller.checkText("ಇದು ತಪ್ಪಾದ ಪದಾ");  // [{ start, end, word }], offsets in UTF-16 units
 //! ```
+//!
+//! The module touches no DOM, so it runs in a module Web Worker as it does on a page.
 
 use js_sys::{Array, Object, Reflect};
 use wasm_bindgen::prelude::*;
@@ -75,6 +77,19 @@ impl Speller {
                 JsValue::from(o)
             })
             .collect()
+    }
+
+    /// Accepts each word from now on, for a user's saved list.
+    #[wasm_bindgen(js_name = addWords)]
+    pub fn add_words(&mut self, words: Vec<String>) {
+        self.inner.add_words(words.iter().map(String::as_str));
+    }
+
+    /// The speller file format this build reads. Name or check data files by it, so a
+    /// page never pairs this module with a file of another version.
+    #[wasm_bindgen(js_name = formatVersion)]
+    pub fn format_version() -> u8 {
+        kannada_spell::FORMAT_VERSION
     }
 
     /// Accepts the word from now on, until the speller is dropped.

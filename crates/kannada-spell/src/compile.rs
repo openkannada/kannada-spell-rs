@@ -387,7 +387,7 @@ impl Maps {
         let mut builder = MapBuilder::memory();
         for (k, n) in keyed {
             builder
-                .insert(k, n)
+                .insert(k, crate::speller::count_level(n))
                 .map_err(|e| CompileError(e.to_string()))?;
         }
         let forms = builder
@@ -539,7 +539,8 @@ mod tests {
         .unwrap();
         assert_eq!(s.parts().total, 24);
         assert_eq!(s.parts().entries[0].freq, 15);
-        assert_eq!(s.frequency("ಮರವನ್ನು", None), 10.0);
+        // Counts are kept as powers of 1.25: 10 is stored as 1.25^10, about 9.3.
+        assert!((s.frequency("ಮರವನ್ನು", None) - 1.25f64.powi(10)).abs() < 1e-9);
         assert_eq!(s.frequency("ಕಾಡನ್ನು", None), 0.0);
     }
 
@@ -575,6 +576,13 @@ mod tests {
         let bytes = s.to_bytes();
         assert!(Speller::from_bytes(&bytes[..bytes.len() / 2]).is_err());
         assert!(Speller::from_bytes(b"not a speller").is_err());
+        let mut other_version = bytes.clone();
+        other_version[6] = 1;
+        let error = Speller::from_bytes(&other_version)
+            .err()
+            .unwrap()
+            .to_string();
+        assert!(error.contains("format version 1"), "{error}");
         let mut flipped = bytes.clone();
         let at = flipped.len() - 40;
         flipped[at] ^= 0xff;

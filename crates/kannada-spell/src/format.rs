@@ -121,6 +121,15 @@ impl<'a> Reader<'a> {
             .collect()
     }
 
+    pub fn byte(&mut self) -> Result<u8, FormatError> {
+        let &b = self
+            .data
+            .get(self.pos)
+            .ok_or_else(|| FormatError("ends early".into()))?;
+        self.pos += 1;
+        Ok(b)
+    }
+
     pub fn tag(&mut self, expected: &[u8]) -> Result<(), FormatError> {
         let end = self.pos + expected.len();
         if self.data.get(self.pos..end) != Some(expected) {

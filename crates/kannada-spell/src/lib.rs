@@ -32,7 +32,7 @@ pub mod speller;
 pub mod suggest;
 pub mod text;
 
-pub use speller::{Analysis, Speller};
+pub use speller::{Analysis, FORMAT_VERSION, Speller};
 pub use suggest::{Suggestion, Tuning};
 
 /// A misspelled word in a text, with its place in bytes and in UTF-16 code units.
@@ -46,10 +46,25 @@ pub struct Misspelling {
 }
 
 impl Speller {
-    /// The misspelled Kannada words of `text`.
+    /// Accepts each of `words` from now on, as a user's own words.
+    pub fn add_words<'w>(&mut self, words: impl IntoIterator<Item = &'w str>) {
+        for w in words {
+            self.add_word(w);
+        }
+    }
+
+    /// The misspelled Kannada words of `text`. Only Kannada words are checked: a run of
+    /// Kannada joined to a digit or a Latin letter on either side (2020ರ, ಮರabc) is part
+    /// of a mixed token and is skipped.
     pub fn check_text(&self, text: &str) -> Vec<Misspelling> {
         text::tokens(text)
             .into_iter()
+            .filter(|t| {
+                !text[t.end..]
+                    .chars()
+                    .next()
+                    .is_some_and(|c| c.is_alphanumeric() && !text::is_word_char(c))
+            })
             .filter(|t| !self.check(t.text))
             .map(|t| Misspelling {
                 word: t.text.to_string(),
