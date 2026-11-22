@@ -63,7 +63,8 @@ pub struct Suggestion {
 }
 
 const MAX_AKSHARAS: usize = 30;
-const MAX_AKSHARA_CHARS: usize = 10;
+const MAX_AKSHARA_CHARS: usize = 14;
+const MAX_CHARS: usize = 80;
 
 impl Speller {
     /// Up to `limit` corrections for `word`, best first; none when it is correct.
@@ -83,10 +84,12 @@ impl Speller {
         let k = key(word);
         let aks = aksharas(&k);
         let n = aks.len();
-        // No real akshara is longer than about 8 characters; longer ones would make the
-        // list of cheap variants explode.
+        // The longest aksharas in the lexicon have 11 characters (ರ್ಮ್ಸ್ಟ್ರಾಂ). Listing the cheap
+        // variants of an akshara grows with the 4th power of its length, so far longer
+        // ones, or many long ones, would stall.
         if n == 0
             || n > MAX_AKSHARAS
+            || k.chars().count() > MAX_CHARS
             || aks.iter().any(|a| a.chars().count() > MAX_AKSHARA_CHARS)
             || !k.chars().any(crate::text::is_letter)
         {
@@ -325,7 +328,8 @@ mod tests {
     use crate::compile::{DicSource, Options, compile};
 
     const AFF: &str = "SET UTF-8\nFLAG long\nSFX Na Y 4\nSFX Na 0 ಗಳಲ್ಲಿ . is:+pl+loc\nSFX Na 0 ದಲ್ಲಿ . is:+loc\nSFX Na 0 ವನ್ನು . is:+acc\nSFX Na 0 ಗಳು . is:+pl\nSFX Nf Y 1\nSFX Nf ು ಿನಲ್ಲಿ ು is:+loc\n";
-    const DIC: &str = "6\nಮರ/Na po:n\nಕರ/Na po:n\nಖರ/Na po:n\nಮನೆ po:n\nಸರ po:n\nಕಾಡು/Nf po:n\n";
+    const DIC: &str =
+        "7\nಮರ/Na po:n\nಕರ/Na po:n\nಖರ/Na po:n\nಮನೆ po:n\nಸರ po:n\nಕಾಡು/Nf po:n\nಆರ್ಮ್ಸ್ಟ್ರಾಂಗ್ po:x\n";
     const COUNTS: &str = "ಮರ\t50\nಖರ\t100\nಕರ\t3\nಮನೆ\t40\nಸರ\t2\n";
 
     fn speller() -> Speller {
@@ -421,6 +425,9 @@ mod tests {
         let started = std::time::Instant::now();
         assert!(s.suggest(&format!("{}ಕ", "ಕ್".repeat(40)), 5).is_empty());
         assert!(s.suggest("😀", 5).is_empty());
+        assert!(s.suggest(&"ಕ್ಷಿ".repeat(30), 5).is_empty());
+        // An 11-character akshara, ರ್ಮ್ಸ್ಟ್ರಾಂ, is real and still gets a suggestion.
+        assert_eq!(s.suggest("ಆರ್ಮ್ಸ್ಟ್ರಾಂಗ", 1), ["ಆರ್ಮ್ಸ್ಟ್ರಾಂಗ್"]);
         assert!(started.elapsed().as_secs() < 2);
     }
 

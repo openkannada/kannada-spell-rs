@@ -83,7 +83,7 @@ What each part adds, on the confusion-model set:
 | Without the walk of counted words | 93.5% | 96.2% |
 | Without frequency ranking | 91.8% | 97.8% |
 
-The counted-word walk alone does most of the work; the 2 morphology-aware sources rescue inflected forms too rare to be counted. The tests also ablate each rule of the distance, the search and the compiler: removing any of 23 rules makes a test fail.
+The counted-word walk alone does most of the work; the 2 morphology-aware sources rescue inflected forms too rare to be counted. The tests also ablate each rule of the distance, the search and the compiler: removing any of 25 rules makes a test fail.
 
 ### Speed
 
@@ -96,7 +96,7 @@ The counted-word walk alone does most of the work; the 2 morphology-aware source
 | Load the 5.5 MB speller | 50 to 70 ms |
 | WebAssembly in Node 24: check, suggest, load | 4.7 µs, 18 ms, 96 ms |
 
-These were taken on a 10-core Apple Silicon Mac shared with other jobs, at load averages of 35 to 140, where timings varied by 2 times from run to run. Hunspell with the same files took 10 to 84 ms per suggestion in the same runs. The CI job measures on a GitHub-hosted Ubuntu runner with nothing else running (`scripts/speed-check.sh`, 300 test misspellings):
+These were taken on a 10-core Apple Silicon Mac shared with other jobs, at load averages of 35 to 140, where timings varied by 2 times from run to run. Hunspell with the same files took 10 to 84 ms per suggestion in the same runs. The CI job measures on a GitHub-hosted Ubuntu runner with nothing else running (`scripts/speed-check.sh`, 300 test misspellings; these figures are from commit b54590f, before the last fix to the search, which finds a few more candidates):
 
 | On the CI runner | Mean | Median | p95 |
 | --- | --- | --- | --- |
