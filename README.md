@@ -16,6 +16,14 @@ $ kannada-spell analyze ಮರಗಳಲ್ಲಿ ಬಂದಿದ್ದಾರೆ
 ಬಂದಿದ್ದಾರೆ	ಬರು+v+cp|ಇರು+v+pres.3p
 ```
 
+## Quick start
+
+```sh
+cargo install --path crates/kannada-spell-cli
+scripts/build.sh                                   # writes dist/kn_IN.kspell
+kannada-spell suggest --limit 5 ಮರಗಳಲ್ಲೀ
+```
+
 ## Results
 
 [BENCHMARK.md](BENCHMARK.md) describes the method in full, so others can rerun it on their own checker. All tests use text the speller was not built from: every 10th article of the Kannada Wikipedia dump of 1 November 2026 (the dictionary and the frequencies come from the other 9), and Kannada Wikisource. Hunspell 1.7.6 runs the comparison dictionaries.
@@ -230,6 +238,12 @@ scripts/wasm.sh && node scripts/wasm-smoke.mjs
 - `HUNSPELL_KN_1_0_3` is `kn_IN` from Fedora's source, `kannada.oxt` (SHA-512 starting `f92a88cd`); `KN_HUNSPELL_2013` is `kn_IN` from [mgharish/kn-hunspell](https://github.com/mgharish/kn-hunspell).
 - `data/eval/typos-test.tsv` was made with `kannada-spell typos --from HELD_OUT --exclude TRAIN --n 3300 --seed 1`, where TRAIN is kannada-spell's `wiki-train.tsv`. The development set the ranking was tuned on was made the same way from TRAIN with `--exclude HELD_OUT --n 2200 --seed 2`.
 
+## Related
+
+- [kannada-spell](https://github.com/openkannada/kannada-spell): the dictionary, paradigms and Hunspell packages this engine reads.
+- [kannadi](https://github.com/openkannada/kannadi): the Kannada normalization profile and akshara segmentation.
+- [openkannada.org/spell-check](https://openkannada.org/spell-check/): the spell checker's page, and the editor that runs the WebAssembly package.
+
 ## License
 
 The code is under the MIT License or the Apache License 2.0, at your option. The data files have their own licenses: [DATA-LICENSE.md](DATA-LICENSE.md) lists each one, and [NOTICE.md](NOTICE.md) the third-party material.
@@ -237,5 +251,7 @@ The code is under the MIT License or the Apache License 2.0, at your option. The
 Contains information from Alar by V. Krishna (https://alar.ink), made available under the Open Database License 1.0 (https://opendatacommons.org/licenses/odbl/1-0/).
 
 Includes words counted in Kannada Wikipedia (https://kn.wikipedia.org), written by its contributors, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+
+Part of [Open Kannada](https://github.com/openkannada), free and open-source tools that make Kannada work properly on computers.
 
 Open Kannada is built by its founding members, Prasad Subrahmanya and Neha Prasad.
