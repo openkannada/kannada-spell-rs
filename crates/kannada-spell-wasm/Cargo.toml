@@ -1,0 +1,18 @@
+[package]
+name = "kannada-spell-wasm"
+description = "WebAssembly bindings for kannada-spell"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+kannada-spell = { workspace = true, default-features = false }
+wasm-bindgen.workspace = true
+js-sys.workspace = true

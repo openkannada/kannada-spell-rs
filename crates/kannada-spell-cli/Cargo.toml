@@ -1,0 +1,21 @@
+[package]
+name = "kannada-spell-cli"
+description = "The kannada-spell command: check, suggest, analyze, build, export and evaluate"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+publish = false
+
+[[bin]]
+name = "kannada-spell"
+path = "src/main.rs"
+doc = false
+
+[dependencies]
+kannada-spell.workspace = true
+clap.workspace = true
+anyhow.workspace = true
+fst.workspace = true
