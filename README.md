@@ -205,7 +205,8 @@ scripts/wasm.sh                                    # dist/wasm/: kannada_spell_w
 ```js
 import init, { Speller } from "./kannada_spell_wasm.js";
 await init();
-const file = `kn_IN-web.v${Speller.formatVersion()}.kspell`; // serve the file under its format version
+// scripts/build.sh writes dist/kn_IN-web.kspell; serve it under a name with its format version.
+const file = `kn_IN-web.v${Speller.formatVersion()}.kspell`;
 const speller = Speller.load(new Uint8Array(await (await fetch(file)).arrayBuffer()));
 speller.check("ಮರಗಳಲ್ಲಿ");              // true
 speller.suggest("ಮರಗಳಲ್ಲೀ", 5);          // ["ಮರಗಳಲ್ಲಿ", ...]
@@ -252,3 +253,5 @@ Contains information from Alar by V. Krishna (https://alar.ink), made available 
 Includes words counted in Kannada Wikipedia (https://kn.wikipedia.org), written by its contributors, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
 
 Part of [Open Kannada](https://github.com/openkannada), free and open-source tools that make Kannada work properly on computers.
+
+Open Kannada is built by its founding members, Prasad Subrahmanya and Neha Prasad.

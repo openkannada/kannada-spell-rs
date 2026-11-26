@@ -68,7 +68,7 @@ kannada-spell coverage --counts held-out.tsv --hunspell "Other=path/to/other_dic
 kannada-spell accuracy --pairs typos-test.tsv --by-kind --hunspell "Other=path/to/other_dic"
 ```
 
-`--hunspell LABEL=PATH` runs any Hunspell dictionary through the same protocol; any other checker can be added by implementing the `Checker` trait in `crates/kannada-spell-cli/src/eval.rs`. `typos` needs a speller to confirm that each source word is correct; pass the checker's own word list if you want the source words drawn from what it accepts. `data/eval/typos-test.tsv` is our test set, made from held-out Kannada Wikipedia words, under CC BY 4.0.
+`--hunspell LABEL=PATH` runs any Hunspell dictionary through the same protocol; any other checker can be added by implementing the `Checker` trait in `crates/kannada-spell-cli/src/eval.rs`. `typos` needs a speller to confirm that each source word is correct; pass the checker's own `.kspell` file with `--data` if you want the source words drawn from what it accepts. `data/eval/typos-test.tsv` is our test set, made from held-out Kannada Wikipedia words, under CC BY 4.0.
 
 ## Related work
 
