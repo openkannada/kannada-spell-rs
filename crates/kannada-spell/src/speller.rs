@@ -617,7 +617,7 @@ fn undelta(steps: Vec<u64>) -> Result<Vec<u32>, FormatError> {
     steps
         .into_iter()
         .map(|z| {
-            prev += ((z >> 1) as i64) ^ -((z & 1) as i64);
+            prev = prev.wrapping_add(((z >> 1) as i64) ^ -((z & 1) as i64));
             u32::try_from(prev).map_err(|_| FormatError("posting out of range".into()))
         })
         .collect()
@@ -635,6 +635,11 @@ fn deltas(list: Vec<u32>) -> Vec<u32> {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn undelta_rejects_steps_that_overflow_instead_of_panicking() {
+        assert!(super::undelta(vec![2, u64::MAX - 1]).is_err());
+    }
+
     use super::*;
 
     #[test]

@@ -197,7 +197,8 @@ scripts/wasm.sh                                    # dist/wasm/: kannada_spell_w
 ```js
 import init, { Speller } from "./kannada_spell_wasm.js";
 await init();
-const file = `kn_IN-web.v${Speller.formatVersion()}.kspell`; // serve the file under its format version
+// scripts/build.sh writes dist/kn_IN-web.kspell; serve it under a name with its format version.
+const file = `kn_IN-web.v${Speller.formatVersion()}.kspell`;
 const speller = Speller.load(new Uint8Array(await (await fetch(file)).arrayBuffer()));
 speller.check("ಮರಗಳಲ್ಲಿ");              // true
 speller.suggest("ಮರಗಳಲ್ಲೀ", 5);          // ["ಮರಗಳಲ್ಲಿ", ...]
