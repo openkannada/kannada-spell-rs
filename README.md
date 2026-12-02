@@ -252,6 +252,6 @@ Contains information from Alar by V. Krishna (https://alar.ink), made available 
 
 Includes words counted in Kannada Wikipedia (https://kn.wikipedia.org), written by its contributors, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
 
-Part of [Open Kannada](https://github.com/openkannada), free and open-source tools that make Kannada work properly on computers.
+Part of [Open Kannada](https://github.com/openkannada), free and open-source tools that make Kannada work properly on computers. Open Kannada is supported by [DataRavel Inc. (dba Luminik)](https://www.luminik.io).
 
 Open Kannada is built by its founding members, Prasad Subrahmanya and Neha Prasad.
