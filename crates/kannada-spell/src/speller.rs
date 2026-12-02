@@ -29,6 +29,7 @@ pub const FORMAT_VERSION: u8 = 2;
 const LEVEL_BASE: f64 = 1.25;
 
 /// The level stored for a count.
+#[cfg(feature = "build")]
 pub(crate) fn count_level(n: u64) -> u64 {
     ((n.max(1) as f64).ln() / LEVEL_BASE.ln()).round() as u64
 }
