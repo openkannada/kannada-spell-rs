@@ -14,4 +14,4 @@ Please do not:
 
 If you fork the project, give the fork its own name and keep the copyright and license notices.
 
-Questions: open an issue, or write to support@luminik.io.
+Questions: open an issue, or write to hello@openkannada.org.
