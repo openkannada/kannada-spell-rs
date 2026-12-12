@@ -12,7 +12,7 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 "$bin" export --data dist/kn_IN.kspell --out "$tmp/kn_IN"
 cmp data/dict/kn_IN.aff "$tmp/kn_IN.aff"
-for dic in kn_IN kn_IN-wikipedia; do
+for dic in kn_IN kn_IN-wikipedia kn_IN-government; do
   "$bin" normalize < "data/dict/$dic.dic" > "$tmp/$dic.expected"
   diff "$tmp/$dic.expected" "$tmp/$dic.dic"
   changed=$(diff "data/dict/$dic.dic" "$tmp/$dic.dic" | grep -c '^<' || true)

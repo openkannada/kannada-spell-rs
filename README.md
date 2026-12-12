@@ -30,12 +30,12 @@ kannada-spell suggest --limit 5 ಮರಗಳಲ್ಲೀ
 
 ### Coverage
 
-The share of running words accepted. The engine and Hunspell accept the same words from the same kannada-spell files (they differ only on forms of 6 stems the engine normalizes), so their rows are equal; the gain over the dictionaries Linux and LibreOffice users have today comes from the paradigms, not from this engine.
+The share of running words accepted. The engine and Hunspell accept the same words from the same kannada-spell files (they differ only on forms of 1 stem the engine normalizes), so their rows are equal; the gain over the dictionaries Linux and LibreOffice users have today comes from the paradigms, not from this engine.
 
 | Checker | Wikipedia, held out: tokens | types seen 5+ times | Wikisource: tokens | types seen 5+ times |
 | --- | --- | --- | --- | --- |
 | This engine | 88.9% | 91.2% | 84.4% | 75.7% |
-| Hunspell with the same files (`kn_IN` and `kn_IN-wikipedia`) | 88.9% | 91.2% | 84.4% | 75.7% |
+| Hunspell with the same files (`kn_IN`, `kn_IN-wikipedia` and `kn_IN-government`) | 88.9% | 91.2% | 84.4% | 75.7% |
 | Fedora `hunspell-kn` 1.0.3 (2009) | 65.7% | 40.0% | 58.1% | 17.9% |
 | [kn-hunspell](https://github.com/mgharish/kn-hunspell) (2013) | 49.4% | 30.1% | 48.2% | 20.8% |
 
@@ -48,30 +48,30 @@ Each set pairs a correct held-out word with 1 misspelling of it. A checker is sc
 | Set | Checker | Misspellings accepted | First | Top 5 |
 | --- | --- | --- | --- | --- |
 | Confusion-model typos, 3,300 (`data/eval/typos-test.tsv`) | This engine | 2.2% | **95.4%** | **98.6%** |
-| | Hunspell, same files | 2.2% | 80.2% | 91.8% |
-| | `hunspell-kn` 1.0.3 | 0.1% | 46.9% | 53.6% |
+| | Hunspell, same files | 2.2% | 80.8% | 91.5% |
+| | `hunspell-kn` 1.0.3 | 0.1% | 46.9% | 53.5% |
 | kannada-spell's confusions, 5,000 | This engine | 3.7% | **99.8%** | **100.0%** |
-| | Hunspell, same files | 3.7% | 81.7% | 97.5% |
-| | `hunspell-kn` 1.0.3 | 0.2% | 70.8% | 84.4% |
+| | Hunspell, same files | 3.7% | 81.7% | 97.3% |
+| | `hunspell-kn` 1.0.3 | 0.2% | 70.8% | 84.3% |
 | kannada-spell's typing slips, 5,000 | This engine | 3.6% | **85.7%** | **98.0%** |
-| | Hunspell, same files | 3.6% | 70.2% | 95.8% |
-| | `hunspell-kn` 1.0.3 | 0.1% | 76.6% | 87.3% |
+| | Hunspell, same files | 3.6% | 70.1% | 95.7% |
+| | `hunspell-kn` 1.0.3 | 0.1% | 76.6% | 87.1% |
 
 The confusion-model set has 300 misspellings of each of 11 kinds, made by `kannada-spell typos` from held-out words in proportion to their frequency, and kept only when the misspelling occurs nowhere in the corpus. Results by kind:
 
 | Kind | Example | This engine, first / top 5 | Hunspell, same files | `hunspell-kn` 1.0.3 |
 | --- | --- | --- | --- | --- |
-| Vowel length | ಹಸಿಮೆಣಸೀನಕಾಯಿ | 99.4% / 100.0% | 86.0% / 100.0% | 44.0% / 53.8% |
-| Aspiration | ಶಥಮಾನ | 100.0% / 100.0% | 91.3% / 100.0% | 57.1% / 67.6% |
+| Vowel length | ಹಸಿಮೆಣಸೀನಕಾಯಿ | 99.4% / 100.0% | 84.3% / 98.8% | 44.0% / 53.3% |
+| Aspiration | ಶಥಮಾನ | 100.0% / 100.0% | 90.7% / 99.5% | 57.1% / 67.6% |
 | ಣ and ನ | ಣೀಡಿ | 99.5% / 100.0% | 86.3% / 99.5% | 57.1% / 65.4% |
 | ಳ and ಲ | ಸಾಮಗ್ರಿಗಲು | 100.0% / 100.0% | 91.0% / 100.0% | 52.7% / 58.8% |
-| Sibilants | ಹೆಶರಿಸಲಾಯಿತು | 98.9% / 100.0% | 89.7% / 100.0% | 54.9% / 58.2% |
-| Retroflex and dental | ಹಿಡಿಡುಕೊಂಡರು | 100.0% / 100.0% | 64.6% / 92.8% | 51.6% / 67.0% |
+| Sibilants | ಹೆಶರಿಸಲಾಯಿತು | 98.9% / 100.0% | 89.7% / 99.5% | 54.9% / 58.2% |
+| Retroflex and dental | ಹಿಡಿಡುಕೊಂಡರು | 100.0% / 100.0% | 63.0% / 91.2% | 51.6% / 67.0% |
 | Anusvara and nasal | ಸಮ್ದರ್ಶನ | 100.0% / 100.0% | 100.0% / 100.0% | 41.2% / 44.5% |
-| ೃ and ರು | ಅದರುಷ್ಟ | 97.3% / 100.0% | 91.4% / 92.4% | 15.5% / 16.6% |
-| Arkavattu dropped or moved | ನಿಮಾಣದಲ್ಲಿ, ಧಮ್ರ | 98.4% / 99.5% | 69.9% / 79.2% | 57.7% / 62.1% |
-| Typing slip | ಔಷಧಧ | 81.1% / 95.0% | 67.2% / 93.3% | 58.2% / 69.2% |
-| 2 errors | ಉಳಿದುಕೊಮ್ಢು | 75.0% / 90.2% | 45.1% / 52.7% | 25.4% / 26.5% |
+| ೃ and ರು | ಅದರುಷ್ಟ | 97.3% / 100.0% | 100.0% / 100.0% | 15.5% / 16.6% |
+| Arkavattu dropped or moved | ನಿಮಾಣದಲ್ಲಿ, ಧಮ್ರ | 98.4% / 99.5% | 71.0% / 73.2% | 57.7% / 62.1% |
+| Typing slip | ಔಷಧಧ | 81.1% / 95.0% | 67.2% / 93.3% | 58.2% / 68.7% |
+| 2 errors | ಉಳಿದುಕೊಮ್ಢು | 75.0% / 90.2% | 45.1% / 52.2% | 25.4% / 26.5% |
 
 ZWJ and ZWNJ are not a kind here: the engine normalizes them away (and Hunspell's `IGNORE` drops them), so a joiner never makes a word wrong.
 
@@ -120,10 +120,10 @@ Checking is far under the 1 ms goal. Suggesting meets the 10 ms goal for the med
 | --- | --- | --- | --- |
 | `kannada_spell_wasm_bg.wasm` | 372 KB | 166 KB | |
 | `kannada_spell_wasm.js` | 14 KB | 4 KB | |
-| `kn_IN.kspell`, the full speller | 5.1 MB | 2.2 MB | 1.95 MB |
-| `kn_IN-web.kspell`, for the web | 4.4 MB | 1.8 MB | 1.55 MB |
+| `kn_IN.kspell`, the full speller | 5.1 MB | 2.3 MB | 1.96 MB |
+| `kn_IN-web.kspell`, for the web | 4.4 MB | 1.8 MB | 1.56 MB |
 
-A speller holds the stems and their bases (186,606 keys, about 0.8 MB gzipped), the rules, and the counted words with their frequencies. The full speller counts the 218,805 correct words seen 3 or more times; the web speller only the 108,624 seen 10 or more times. On the sets above the web speller scores within 0.2 points of the full one: 95.2% and 98.5% on the confusion-model typos, 99.8% and 100.0% on the confusions, 85.8% and 98.0% on the slips. Frequencies are stored as powers of 1.25, which costs nothing measurable; powers of 2 saved 45 KB and cost 0.5 points.
+A speller holds the stems and their bases (186,873 keys, about 0.8 MB gzipped), the rules, and the counted words with their frequencies. The full speller counts the 218,912 correct words seen 3 or more times; the web speller only the 108,665 seen 10 or more times. On the sets above the web speller scores within 0.2 points of the full one: 95.2% and 98.5% on the confusion-model typos, 99.8% and 100.0% on the confusions, 85.8% and 98.0% on the slips. Frequencies are stored as powers of 1.25, which costs nothing measurable; powers of 2 saved 45 KB and cost 0.5 points.
 
 ## How it works
 
@@ -135,7 +135,7 @@ Each stem is stored in a finite-state map (the [`fst`](https://crates.io/crates/
 
 Words are looked up in the [kannadi](https://github.com/openkannada/kannadi) canonical form ([NORMALIZATION.md](https://github.com/openkannada/kannadi/blob/main/NORMALIZATION.md)) without zero-width joiners, so a word typed with a joiner or with a vowel sign in 2 parts is not flagged. A sign typed twice (ಮರಗಳಲ್ಲಿಿ) is flagged, because the writer sees it drawn on a dotted circle, and the word without it is the first suggestion.
 
-The maps store words as aksharas, not code points: every akshara (ಕ, ನ್ನ, ಸ್ತ್ರೀ) has a 16-bit id, 4,887 in all, and a word is its ids, 2 bytes each. The ids are sorted, so the aksharas that start with 1 letter have neighboring ids.
+The maps store words as aksharas, not code points: every akshara (ಕ, ನ್ನ, ಸ್ತ್ರೀ) has a 16-bit id, 4,886 in all, and a word is its ids, 2 bytes each. The ids are sorted, so the aksharas that start with 1 letter have neighboring ids.
 
 ### Suggestions
 
@@ -163,7 +163,7 @@ ZWJ and ZWNJ cost nothing: normalization removes them before any comparison. A s
 
 1. The suffix is right and the stem is wrong (ಮಾರಗಳಲ್ಲಿ): 1 walk of the stems with the whole word. Each column of the distance table is a prefix of the word, so wherever the word could split into a base and a suffix, that column prices the stem found against the base, and the suggestion keeps the writer's suffix.
 2. The stem is right and the suffix is wrong (ಮರಗಳಲ್ಲು): the forms of each stem of 2 or more aksharas that the word starts with.
-3. Everything else: a walk of the 218,805 correct words seen 3 or more times in the training text.
+3. Everything else: a walk of the 218,912 correct words seen 3 or more times in the training text.
 
 Every candidate is a word the speller accepts. They are ranked by edit cost plus 0.08 times the negative log of their frequency, a weight chosen on misspellings of training-split words. A form too rare to be counted gets an estimate from its stem's and its suffix's frequencies.
 
@@ -178,7 +178,7 @@ kannada-spell check ಮರಗಳಲ್ಲಿ ಮರಗಳಲ್ಲೀ           
 kannada-spell check < text.txt                     # byte offsets and each misspelled word
 kannada-spell suggest --limit 5 ಮರಗಳಲ್ಲೀ
 kannada-spell analyze ಮರಗಳಲ್ಲಿ
-kannada-spell export --out dist/kn_IN              # dist/kn_IN.aff, kn_IN.dic, kn_IN-wikipedia.dic
+kannada-spell export --out dist/kn_IN              # dist/kn_IN.aff, kn_IN.dic, kn_IN-wikipedia.dic, kn_IN-government.dic
 kannada-spell export --merge --out dist/kn-IN      # 1 word list, as Firefox needs
 ```
 
@@ -221,7 +221,7 @@ speller.free();
 
 ### Hunspell
 
-`kannada-spell export` writes the speller's rules and stems as Hunspell files. `scripts/export-check.sh` checks that they are the committed kannada-spell dictionary, except 6 stems that the kannadi canonical form spells differently (a doubled virama, a nukta after the vowel sign), and `scripts/agreement.sh` that Hunspell with the exported files and the engine accept exactly the same words: 374,152 of them, the frequency list and every word of the evaluation sets. With the committed files instead, they disagree on 4 of those words, all forms of the 6 normalized stems. The packages for LibreOffice and Firefox are built in kannada-spell.
+`kannada-spell export` writes the speller's rules and stems as Hunspell files. `scripts/export-check.sh` checks that they are the committed kannada-spell dictionary, except 1 stem that the kannadi canonical form spells differently (ಅಷರಫಿ಼, with a nukta after the vowel sign), and `scripts/agreement.sh` that Hunspell with the exported files and the engine accept exactly the same words: 374,152 of them, the frequency list and every word of the evaluation sets. With the committed files instead, they also agree on all of them. The packages for LibreOffice and Firefox are built in kannada-spell.
 
 ## Reproduce
 
@@ -251,6 +251,8 @@ The code is under the MIT License or the Apache License 2.0, at your option. The
 Contains information from Alar by V. Krishna (https://alar.ink), made available under the Open Database License 1.0 (https://opendatacommons.org/licenses/odbl/1-0/).
 
 Includes words counted in Kannada Wikipedia (https://kn.wikipedia.org), written by its contributors, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+
+Includes words counted in publications of the Government of Karnataka, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
 
 Part of [Open Kannada](https://github.com/openkannada), free and open-source tools that make Kannada work properly on computers. Open Kannada is supported by [DataRavel Inc. (dba Luminik)](https://www.luminik.io).
 

@@ -17,7 +17,7 @@ trap 'rm -rf "$tmp"' EXIT
 } | "$bin" counts | cut -f1 | sort -u > "$tmp/words"
 "$bin" check --data dist/kn_IN.kspell < "$tmp/words" | cut -f3 | sort -u > "$tmp/engine"
 "$bin" export --data dist/kn_IN.kspell --out "$tmp/kn_IN" > /dev/null
-hunspell -d "$tmp/kn_IN,$tmp/kn_IN-wikipedia" -l < "$tmp/words" | sort -u > "$tmp/hunspell"
+hunspell -d "$tmp/kn_IN,$tmp/kn_IN-wikipedia,$tmp/kn_IN-government" -l < "$tmp/words" | sort -u > "$tmp/hunspell"
 words=$(wc -l < "$tmp/words" | tr -d " ")
 if ! diff "$tmp/engine" "$tmp/hunspell" > "$tmp/diff"; then
   echo "The engine and Hunspell disagree on $(grep -c '^[<>]' "$tmp/diff") of $words words (< engine rejects, > Hunspell rejects):"
