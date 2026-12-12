@@ -161,6 +161,22 @@ pub(crate) struct Split {
     pub base_len: usize,
 }
 
+/// Reads the `REP ^miss$ word` lines of an affix file's settings, keyed and in order.
+fn whole_word_reps(header: &str) -> HashMap<String, Vec<String>> {
+    let mut reps: HashMap<String, Vec<String>> = HashMap::new();
+    for line in header.lines() {
+        let mut fields = line.split_whitespace();
+        if let (Some("REP"), Some(from), Some(to)) = (fields.next(), fields.next(), fields.next())
+            && let Some(miss) = from.strip_prefix('^').and_then(|f| f.strip_suffix('$'))
+        {
+            reps.entry(crate::text::key(miss))
+                .or_default()
+                .push(crate::text::key(to));
+        }
+    }
+    reps
+}
+
 pub struct Speller {
     pub(crate) parts: Parts,
     pub(crate) alphabet: Alphabet,
@@ -172,6 +188,8 @@ pub struct Speller {
     by_add: Vec<Vec<u32>>,
     /// Rules by class and strip, then by the length of their suffix in characters.
     pub(crate) by_flag_strip: HashMap<(u16, u16), Vec<Vec<u32>>>,
+    /// The affix file's whole-word `REP ^miss$ word` rules: each misspelling's words, in order.
+    pub(crate) whole_word_reps: HashMap<String, Vec<String>>,
     user: HashSet<String>,
 }
 
@@ -275,6 +293,7 @@ impl Speller {
             add_index,
             by_add,
             by_flag_strip,
+            whole_word_reps: whole_word_reps(&parts.header),
             user: HashSet::new(),
             parts,
         })

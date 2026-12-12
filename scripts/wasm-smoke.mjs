@@ -21,6 +21,9 @@ for (const word of ["ತಹಶೀಲ್ದಾರ್", "ತಹಸೀಲ್ದಾ�
 }
 assert.equal(speller.check("ಪ್ರೊಕ್ಯೂರಮೆಂಟ"), false, "font conversion damage stays out");
 assert.equal(speller.suggest("ಮರಗಳಲ್ಲೀ", 5)[0], "ಮರಗಳಲ್ಲಿ");
+for (const miss of ["ತಹಶಿಲ್ದಾರ್", "ತಹಸಿಲ್ದಾರ್"]) {
+  assert.deepEqual(speller.suggest(miss, 5).slice(0, 2), ["ತಹಶೀಲ್ದಾರ್", "ತಹಸೀಲ್ದಾರ್"]);
+}
 assert.deepEqual(speller.suggest("ಮರಗಳಲ್ಲಿ"), []);
 assert.deepEqual(speller.analyze("ಮರಗಳಲ್ಲಿ")[0], { lemma: "ಮರ", pos: "n", tags: "+pl+loc" });
 

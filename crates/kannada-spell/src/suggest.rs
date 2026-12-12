@@ -209,6 +209,21 @@ impl Speller {
                 .total_cmp(&b.score)
                 .then_with(|| a.word.cmp(&b.word))
         });
+        // The affix file names the words a whole misspelling must get first, as Hunspell does.
+        if let Some(words) = self.whole_word_reps.get(&k) {
+            let firsts: Vec<&String> = words.iter().filter(|w| self.check_key(w)).collect();
+            out.retain(|s| !firsts.contains(&&s.word));
+            for (i, word) in firsts.into_iter().enumerate() {
+                out.insert(
+                    i,
+                    Suggestion {
+                        word: word.clone(),
+                        cost: 0.0,
+                        score: f64::NEG_INFINITY,
+                    },
+                );
+            }
+        }
         // A sign typed twice in a word that is otherwise right: the fix is the word itself.
         if crate::text::has_doubled_mark(word) && self.check_key(&k) {
             out.insert(
@@ -348,6 +363,32 @@ mod tests {
             Options { min_form_count: 1 },
         )
         .unwrap()
+    }
+
+    #[test]
+    fn a_whole_word_rule_puts_the_standard_spelling_first() {
+        let dic = "2\nತಹಶೀಲ್ದಾರ್ po:n\nತಹಸೀಲ್ದಾರ್ po:n\n";
+        let counts = "ತಹಸೀಲ್ದಾರ್\t18\nತಹಶೀಲ್ದಾರ್\t6\n";
+        let rules = "REP 3\nREP ^ತಹಸಿಲ್ದಾರ್$ ತಹಶೀಲ್ದಾರ್\nREP ^ತಹಸಿಲ್ದಾರ್$ ತಹಸೀಲ್ದಾರ್\nREP ^ತಹಸಿಲ್ದಾರ್$ ತಹಸಿಲ್\n";
+        let build = |aff: &str| {
+            compile(
+                aff,
+                &[DicSource {
+                    name: "t",
+                    text: dic,
+                }],
+                Some(counts),
+                Options { min_form_count: 1 },
+            )
+            .unwrap()
+        };
+        let plain = build("SET UTF-8\nFLAG long\n");
+        assert_eq!(plain.suggest("ತಹಸಿಲ್ದಾರ್", 2), ["ತಹಸೀಲ್ದಾರ್", "ತಹಶೀಲ್ದಾರ್"]);
+        let ruled = build(&format!("SET UTF-8\nFLAG long\n{rules}"));
+        assert_eq!(ruled.suggest("ತಹಸಿಲ್ದಾರ್", 2), ["ತಹಶೀಲ್ದಾರ್", "ತಹಸೀಲ್ದಾರ್"]);
+        assert!(ruled.check("ತಹಸೀಲ್ದಾರ್"));
+        assert!(!ruled.suggest("ತಹಸಿಲ್ದಾರ್", 10).contains(&"ತಹಸಿಲ್".to_string()));
+        assert_eq!(ruled.suggest("ತಹಶಿಲ್ದಾರ್", 1), ["ತಹಶೀಲ್ದಾರ್"]);
     }
 
     fn words(s: &Speller, word: &str, tuning: Tuning) -> Vec<String> {
