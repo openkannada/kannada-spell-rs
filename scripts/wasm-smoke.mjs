@@ -17,7 +17,7 @@ assert.equal(speller.check("ಮರಗಳಲ್ಲಿ"), true);
 assert.equal(speller.check("ಮರ‌ಗಳಲ್ಲಿ"), true, "a joiner does not make a word wrong");
 assert.equal(speller.check("ಮರಗಳಲ್ಲೀ"), false);
 for (const word of ["ತಹಶೀಲ್ದಾರ್", "ತಹಸೀಲ್ದಾರ್", "ಗ್ರಾಮಪಂಚಾಯಿತಿಯಲ್ಲಿ", "ಶಿಕ್ಷಣಾಧಿಕಾರಿಗಳು"]) {
-  assert.equal(speller.check(word), true, `government word ${word}`);
+  assert.equal(speller.check(word), true, `government writing word ${word}`);
 }
 assert.equal(speller.check("ಪ್ರೊಕ್ಯೂರಮೆಂಟ"), false, "font conversion damage stays out");
 assert.equal(speller.suggest("ಮರಗಳಲ್ಲೀ", 5)[0], "ಮರಗಳಲ್ಲಿ");

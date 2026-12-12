@@ -387,7 +387,7 @@ mod tests {
         let ruled = build(&format!("SET UTF-8\nFLAG long\n{rules}"));
         assert_eq!(ruled.suggest("ತಹಸಿಲ್ದಾರ್", 2), ["ತಹಶೀಲ್ದಾರ್", "ತಹಸೀಲ್ದಾರ್"]);
         assert!(ruled.check("ತಹಸೀಲ್ದಾರ್"));
-        assert!(!ruled.suggest("ತಹಸಿಲ್ದಾರ್", 10).contains(&"ತಹಸಿಲ್".to_string()));
+        assert_eq!(ruled.suggest("ತಹಸಿಲ್ದಾರ್", 10), ["ತಹಶೀಲ್ದಾರ್", "ತಹಸೀಲ್ದಾರ್"]);
         assert_eq!(ruled.suggest("ತಹಶಿಲ್ದಾರ್", 1), ["ತಹಶೀಲ್ದಾರ್"]);
     }
 
