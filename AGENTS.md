@@ -49,7 +49,7 @@ data/eval/                   the test set of misspellings
 - The engine must accept exactly what Hunspell accepts with the files `kannada-spell export` writes; `scripts/agreement.sh` checks it. Those files differ from `data/dict/` only in stems normalized on the way in (`scripts/export-check.sh`). The engine also rejects a sign typed twice, which normalization would otherwise hide.
 - Every behavior change gets a test. For each new rule, remove it, confirm a test fails, then restore it. Run each such check on a scratch copy, under a timeout.
 - Tune on `data/build/typos-dev.tsv` (made from the training split with `kannada-spell typos --from <train counts> --seed 2`), never on `data/eval/typos-test.tsv` or the held-out counts.
-- Never put Alar entries (ODbL), Wikipedia-derived entries and government-derived entries (CC BY) in the same file in the repository. The compiled speller merges them and is a build output, ODbL as a whole.
+- Keep Alar entries (ODbL), Wikipedia-derived entries (CC BY) and government-derived entries (CC BY) in separate files in the repository. The compiled speller merges them and is a build output, ODbL as a whole.
 - New files get SPDX headers or a `REUSE.toml` entry; `uvx reuse lint` must pass.
 - Comments only for what the code cannot say.
 

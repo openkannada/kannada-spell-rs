@@ -61,7 +61,7 @@ The confusion-model set has 300 misspellings of each of 11 kinds, made by `kanna
 
 | Kind | Example | This engine, first / top 5 | Hunspell, same files | `hunspell-kn` 1.0.3 |
 | --- | --- | --- | --- | --- |
-| Vowel length | ಹಸಿಮೆಣಸೀನಕಾಯಿ | 99.4% / 100.0% | 84.3% / 98.8% | 44.0% / 53.8% |
+| Vowel length | ಹಸಿಮೆಣಸೀನಕಾಯಿ | 99.4% / 100.0% | 84.3% / 98.8% | 44.0% / 53.3% |
 | Aspiration | ಶಥಮಾನ | 100.0% / 100.0% | 90.7% / 99.5% | 57.1% / 67.6% |
 | ಣ and ನ | ಣೀಡಿ | 99.5% / 100.0% | 86.3% / 99.5% | 57.1% / 65.4% |
 | ಳ and ಲ | ಸಾಮಗ್ರಿಗಲು | 100.0% / 100.0% | 91.0% / 100.0% | 52.7% / 58.8% |
@@ -70,7 +70,7 @@ The confusion-model set has 300 misspellings of each of 11 kinds, made by `kanna
 | Anusvara and nasal | ಸಮ್ದರ್ಶನ | 100.0% / 100.0% | 100.0% / 100.0% | 41.2% / 44.5% |
 | ೃ and ರು | ಅದರುಷ್ಟ | 97.3% / 100.0% | 100.0% / 100.0% | 15.5% / 16.6% |
 | Arkavattu dropped or moved | ನಿಮಾಣದಲ್ಲಿ, ಧಮ್ರ | 98.4% / 99.5% | 71.0% / 73.2% | 57.7% / 62.1% |
-| Typing slip | ಔಷಧಧ | 81.1% / 95.0% | 67.2% / 93.3% | 58.2% / 69.2% |
+| Typing slip | ಔಷಧಧ | 81.1% / 95.0% | 67.2% / 93.3% | 58.2% / 68.7% |
 | 2 errors | ಉಳಿದುಕೊಮ್ಢು | 75.0% / 90.2% | 45.1% / 52.2% | 25.4% / 26.5% |
 
 ZWJ and ZWNJ are not a kind here: the engine normalizes them away (and Hunspell's `IGNORE` drops them), so a joiner never makes a word wrong.
