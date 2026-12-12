@@ -13,7 +13,7 @@ bin=${KANNADA_SPELL:-${CARGO_TARGET_DIR:-target}/release/kannada-spell}
 held=$1 wikisource=$2 misspellings=$3 typos=$4 old=$5 kn2013=$6
 out=dist/results
 mkdir -p "$out"
-hs=(--hunspell "Hunspell kn_IN with kn_IN-wikipedia=data/dict/kn_IN,data/dict/kn_IN-wikipedia"
+hs=(--hunspell "Hunspell kn_IN with both add-ons=data/dict/kn_IN,data/dict/kn_IN-wikipedia,data/dict/kn_IN-government"
     --hunspell "Fedora hunspell-kn 1.0.3 (2009)=$old"
     --hunspell "kn-hunspell (2013)=$kn2013")
 "$bin" coverage --counts "$held" "${hs[@]}" > "$out/coverage-wikipedia.md"

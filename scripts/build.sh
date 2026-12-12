@@ -12,12 +12,14 @@ bin=${1:-${CARGO_TARGET_DIR:-target}/release/kannada-spell}
   --aff data/dict/kn_IN.aff \
   --dic kn_IN=data/dict/kn_IN.dic \
   --dic wikipedia=data/dict/kn_IN-wikipedia.dic \
+  --dic government=data/dict/kn_IN-government.dic \
   --counts data/freq/kn-wiki-train.tsv \
   --out dist/kn_IN.kspell
 "$bin" build \
   --aff data/dict/kn_IN.aff \
   --dic kn_IN=data/dict/kn_IN.dic \
   --dic wikipedia=data/dict/kn_IN-wikipedia.dic \
+  --dic government=data/dict/kn_IN-government.dic \
   --counts data/freq/kn-wiki-train.tsv \
   --min-count 10 \
   --out dist/kn_IN-web.kspell
