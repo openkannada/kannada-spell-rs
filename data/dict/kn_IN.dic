@@ -1,4 +1,4 @@
-144071
+144095
 ಅ po:n
 ಅ po:x
 ಅಂ po:n
@@ -10729,6 +10729,7 @@
 ಅರ್ಥಪ್ರಯೋಗ/Na po:n
 ಅರ್ಥಪ್ರವರ್ತನ/Na po:n
 ಅರ್ಥಪ್ರಾಶಸ್ತ್ಯ/Na po:n
+ಅರ್ಥಮಾಡಿಕೊಳ್ಳಲಾಗುತ್ತಿರುವ st:ಅರ್ಥಮಾಡು po:v is:+cp|ಕೊಳ್ಳು+v+pass|ಆಗು+v+simul|ಇರು+v+rel.npst
 ಅರ್ಥಮಾಪನಶಾಸ್ತ್ರ/Na po:n
 ಅರ್ಥಮಾಪನಶಾಸ್ತ್ರಿ/Ne po:n
 ಅರ್ಥಮಿತಿಶಾಸ್ತ್ರ/Na po:n
@@ -75101,6 +75102,8 @@
 ದೊರೆಯ/Na po:n
 ದೊರೆಯಕ್ಕರ/Na po:n
 ದೊರೆಯಿಸು/Vb po:v
+ದೊರೆಯುವಂತಾದದ್ದನ್ನು st:ದೊರೆ po:v is:+sim|ಆಗು+v+vn.past+acc
+ದೊರೆಯುವಂತಾದುದರಿಂದ st:ದೊರೆ po:v is:+sim|ಆಗು+v+vn.past+ins
 ದೊರೆಯೆಣಿಸು/Vb po:v
 ದೊರೆವಕ್ಕಿ/Ne po:n
 ದೊರೆವಟ್ಟೆ/Ne po:n
@@ -78923,6 +78926,11 @@
 ನಾನಾದೇಸಿ/Ne po:n
 ನಾನಾಲಿಂಗ/Na po:n
 ನಾನಾವಚನ/Na po:n
+ನಾನಿನ್ನು st:ನಾನು po:pron is:|ಇನ್ನು+adv
+ನಾನಿನ್ನೂ st:ನಾನು po:pron is:|ಇನ್ನು+adv+also
+ನಾನಿಲ್ಲ/Px st:ನಾನು po:pron is:|ಇರು+v+neg
+ನಾನಿಲ್ಲದ st:ನಾನು po:pron is:|ಇರು+v+rel.neg
+ನಾನಿಲ್ಲದೆ st:ನಾನು po:pron is:|ಇರು+v+neg.cp
 ನಾನು/Aj po:pron
 ನಾನೂರ st:ನಾನೂರು po:num
 ನಾನೂರನೆಯ st:ನಾನೂರು po:num is:+ord
@@ -82304,6 +82312,11 @@
 ನೀತಿಹೀನ/Na po:n
 ನೀತಿಹೀನೆ/Ne po:n
 ನೀಧ್ರ/Na po:n
+ನೀನಿನ್ನು st:ನೀನು po:pron is:|ಇನ್ನು+adv
+ನೀನಿನ್ನೂ st:ನೀನು po:pron is:|ಇನ್ನು+adv+also
+ನೀನಿಲ್ಲ/Px st:ನೀನು po:pron is:|ಇರು+v+neg
+ನೀನಿಲ್ಲದ st:ನೀನು po:pron is:|ಇರು+v+rel.neg
+ನೀನಿಲ್ಲದೆ st:ನೀನು po:pron is:|ಇರು+v+neg.cp
 ನೀನು/Aj po:pron
 ನೀನ್ po:x
 ನೀಪ/Aj po:adj
@@ -118940,6 +118953,10 @@
 ವಡುವಿನಗಿಡ/Na po:n
 ವಡೆ/Ne po:n
 ವಡೆಮೂಡಿಗೆ/Ne po:n
+ವಡೋದರಾ/Nv po:n
+ವಡೋದರಾದ st:ವಡೋದರಾ po:n is:+gen
+ವಡೋದರಾದಲ್ಲಿ/Px st:ವಡೋದರಾ po:n is:+loc
+ವಡೋದರಾದಿಂದ st:ವಡೋದರಾ po:n is:+ins
 ವಡ್ಡ/Aj po:adj
 ವಡ್ಡ/Nm po:n
 ವಡ್ಡಂತಿ/Ne po:n
@@ -132500,6 +132517,7 @@
 ಸಾಧಿತನಾಮಪ್ರಕೃತಿ/Ne po:n
 ಸಾಧಿತಶಬ್ದ/Na po:n
 ಸಾಧಿಷ್ಠಿತ/Na po:n
+ಸಾಧಿಸಿದಂತಾಯಿತೆಂದು st:ಸಾಧಿಸು po:v is:+sim|ಆಗು+v+past.3sn|ಎನ್ನು+v+cp
 ಸಾಧಿಸು/Vb po:v
 ಸಾಧಿಸುಹ/Na po:n
 ಸಾಧು/Aj po:adj
@@ -133423,6 +133441,7 @@
 ಸಿಕ್ಕಿತೇ st:ಸಿಗು po:v is:+past.3sn+emph
 ಸಿಕ್ಕಿತೋ st:ಸಿಗು po:v is:+past.3sn+doubt
 ಸಿಕ್ಕಿದ/Vp st:ಸಿಗು po:v
+ಸಿಕ್ಕಿದಂತಾಯಿತೆಂದು st:ಸಿಕ್ಕು po:v is:+sim|ಆಗು+v+past.3sn|ಎನ್ನು+v+cp
 ಸಿಕ್ಕಿಸು/Vb po:v
 ಸಿಕ್ಕು/Nd po:n
 ಸಿಕ್ಕು/Vc st:ಸಿಗು po:v
@@ -142519,6 +142538,7 @@
 ಹೆತ್ತಯ್ಯ/Na po:n
 ಹೆತ್ತರಾಣಿಕೆ/Ne po:n
 ಹೆತ್ತರಿಮುಳ್ಳು/Nu po:n
+ಹೆತ್ತವರೊಂದಿಗಿನ st:ಹೆರು po:v is:+ag.past.3p+soc+gen
 ಹೆತ್ತಿತಂತೆ st:ಹೆರು po:v is:+past.3sn+hearsay
 ಹೆತ್ತಿತು st:ಹೆರು po:v is:+past.3sn
 ಹೆತ್ತಿತೆಂದು st:ಹೆರು po:v is:+past.3sn|ಎನ್ನು+v+cp
@@ -142802,6 +142822,7 @@
 ಹೇಕುಳಿ/Ne po:n
 ಹೇಗ/Na po:n
 ಹೇಗತನ/Na po:n
+ಹೇಗಿರಬೇಕೆಂಬುದು/Nd st:ಹೇಗೆ po:adv is:|ಇರು+v+deb|ಎನ್ನು+v+vn
 ಹೇಗೆ/Pq po:adv
 ಹೇಜಿಬ/Na po:n
 ಹೇಜೀಬ/Na po:n
@@ -143562,6 +143583,7 @@
 ಹೊರಜೆ/Ne po:n
 ಹೊರಜೆಗಟ್ಟು/Vb po:v
 ಹೊರಟ/Vp st:ಹೊರಡು po:v
+ಹೊರಟನಾದರೂ st:ಹೊರಡು po:v is:+past.3sm|ಆಗು+v+conc
 ಹೊರಟಿತಂತೆ st:ಹೊರಡು po:v is:+past.3sn+hearsay
 ಹೊರಟಿತು st:ಹೊರಡು po:v is:+past.3sn
 ಹೊರಟಿತೆಂದು st:ಹೊರಡು po:v is:+past.3sn|ಎನ್ನು+v+cp
@@ -143572,6 +143594,8 @@
 ಹೊರಟಿತೆನ್ನುವುದನ್ನು st:ಹೊರಡು po:v is:+past.3sn|ಎನ್ನು+v+vn+acc
 ಹೊರಟಿತೇ st:ಹೊರಡು po:v is:+past.3sn+emph
 ಹೊರಟಿತೋ st:ಹೊರಡು po:v is:+past.3sn+doubt
+ಹೊರಟಿದ್ದರಲ್ಲಿಯೇ st:ಹೊರಡು po:v is:+cp|ಇರು+v+vn.past+loc+emph
+ಹೊರಟಿದ್ದರಿಂದಾಗಿ st:ಹೊರಡು po:v is:+cp|ಇರು+v+vn.past+ins|ಆಗು+v+cp
 ಹೊರಟು/Vc st:ಹೊರಡು po:v
 ಹೊರಡಿಸು/Vb po:v
 ಹೊರಡು/Vr po:v

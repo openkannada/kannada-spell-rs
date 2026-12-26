@@ -11,9 +11,9 @@ $ kannada-spell suggest ಮರಗಳಲ್ಲೀ ಪ್ರಾರಂಬಿಸಿ�
 ವಿಶ್ವವಿದ್ಯಾಲಯಧಲ್ಲಿ	ವಿಶ್ವವಿದ್ಯಾಲಯದಲ್ಲಿ, ವಿಶ್ವವಿದ್ಯಾಲಯದ, ವಿಶ್ವವಿದ್ಯಾನಿಲಯದಲ್ಲಿ, ವಿಶ್ವವಿದ್ಯಾಲಯದಲ್ಲಿನ, ವಿಶ್ವವಿದ್ಯಾಲಯದಲ್ಲೂ
 ಕನನಡ	ಕನ್ನಡ, ಕಾನನದ, ಕದನದ, ಕನ್ನಡದ, ಜನನದ
 ಅದರುಷ್ಟ	ಅದೃಷ್ಟ, ಆದರು, ಅದರು, ಆದರೂ, ಅದುಷ್ಟ
-$ kannada-spell analyze ಮರಗಳಲ್ಲಿ ಬಂದಿದ್ದಾರೆ
+$ kannada-spell analyze ಮರಗಳಲ್ಲಿ ಬರುತ್ತಿದ್ದಾರೆ
 ಮರಗಳಲ್ಲಿ	ಮರ+n+pl+loc
-ಬಂದಿದ್ದಾರೆ	ಬಂದ್+n|ಇರು+v+pres.3p|ಬರು+v+cp|ಇರು+v+pres.3p
+ಬರುತ್ತಿದ್ದಾರೆ	ಬರು+v+simul|ಇರು+v+pres.3p
 ```
 
 ## Quick start
@@ -50,8 +50,8 @@ Each set pairs a correct held-out word with 1 misspelling of it. A checker is sc
 | Confusion-model typos, 3,300 (`data/eval/typos-test.tsv`) | This engine | 2.3% | **95.4%** | **98.5%** |
 | | Hunspell, same files | 2.3% | 80.8% | 92.7% |
 | | `hunspell-kn` 1.0.3 | 0.1% | 46.9% | 53.7% |
-| kannada-spell's confusions, 5,000 | This engine | 4.2% | **99.8%** | **100.0%** |
-| | Hunspell, same files | 4.2% | 82.3% | 97.3% |
+| kannada-spell's confusions, 5,000 | This engine | 3.9% | **99.8%** | **100.0%** |
+| | Hunspell, same files | 3.9% | 82.3% | 97.3% |
 | | `hunspell-kn` 1.0.3 | 0.1% | 69.7% | 83.8% |
 | kannada-spell's typing slips, 5,000 | This engine | 3.5% | **85.1%** | **97.4%** |
 | | Hunspell, same files | 3.5% | 69.7% | 96.2% |
@@ -69,7 +69,7 @@ The confusion-model set has 300 misspellings of each of 11 kinds, made by `kanna
 | Retroflex and dental | ಹಿಡಿಡುಕೊಂಡರು | 100.0% / 100.0% | 64.1% / 92.8% | 51.6% / 67.0% |
 | Anusvara and nasal | ಸಮ್ದರ್ಶನ | 100.0% / 100.0% | 100.0% / 100.0% | 41.2% / 45.1% |
 | ೃ and ರು | ಅದರುಷ್ಟ | 97.3% / 100.0% | 100.0% / 100.0% | 15.5% / 16.6% |
-| Arkavattu dropped or moved | ನಿಮಾಣದಲ್ಲಿ, ಧಮ್ರ | 98.4% / 99.5% | 69.9% / 82.0% | 57.7% / 62.1% |
+| Arkavattu dropped or moved | ನಿಮಾಣದಲ್ಲಿ, ಧಮ್ರ | 98.4% / 99.5% | 69.9% / 82.5% | 57.7% / 62.1% |
 | Typing slip | ಔಷಧಧ | 81.1% / 95.0% | 66.7% / 93.3% | 58.2% / 69.2% |
 | 2 errors | ಉಳಿದುಕೊಮ್ಢು | 75.0% / 89.7% | 44.6% / 52.2% | 25.4% / 26.5% |
 
@@ -97,12 +97,12 @@ The counted-word walk alone does most of the work; the 2 morphology-aware source
 
 | Measure | Result |
 | --- | --- |
-| Check, per word, all 331,936 held-out types | 3.7 µs mean, 6.5 µs p95 |
+| Check, per word, all 331,936 held-out types | 3.3 µs mean, 6.2 µs p95 |
 | Check, criterion, 5 correct words | 17 µs for all 5 |
 | Suggest, per misspelling, the 2,000 scored | 13 to 28 ms mean, 12 to 17 ms median, 56 to 85 ms p95, across runs |
 | Suggest, criterion, single words | 8 ms (ವಿರುದ್ದ) to 24 ms (ವಿಶ್ವವಿದ್ಯಾಲಯಧಲ್ಲಿ) |
-| Load the speller | 85 ms |
-| WebAssembly in Node 24: check, suggest, load | 7.1 µs, 22 ms, 151 ms |
+| Load the speller | 78 ms |
+| WebAssembly in Node 24: check, suggest, load | 3.7 µs, 19 ms, 131 ms |
 
 These were taken on a 10-core Apple Silicon Mac shared with other jobs, at load averages of 35 to 140, where timings varied by 2 times from run to run. Hunspell with the same files took 10 to 84 ms per suggestion in the same runs. The CI job measures on a GitHub-hosted Ubuntu runner with nothing else running (`scripts/speed-check.sh`, 300 test misspellings; these figures are from commit b54590f, before the last fix to the search, which finds a few more candidates):
 
@@ -120,10 +120,10 @@ Checking is far under the 1 ms goal. Suggesting meets the 10 ms goal for the med
 | --- | --- | --- | --- |
 | `kannada_spell_wasm_bg.wasm` | 382 KB | 169 KB | |
 | `kannada_spell_wasm.js` | 14 KB | 4 KB | |
-| `kn_IN.kspell`, the full speller | 7.2 MB | 2.6 MB | 2.19 MB |
-| `kn_IN-web.kspell`, for the web | 6.4 MB | 2.05 MB | 1.71 MB |
+| `kn_IN.kspell`, the full speller | 7.3 MB | 2.6 MB | 2.18 MB |
+| `kn_IN-web.kspell`, for the web | 6.4 MB | 2.06 MB | 1.71 MB |
 
-A speller holds the stems and their bases (192,095 keys, about 0.8 MB gzipped), the rules, and the counted words with their frequencies. The full speller counts the 238,677 correct words seen 3 or more times; the web speller only the 111,486 seen 10 or more times. On the sets above the web speller scores within 0.2 points of the full one: 95.2% and 98.4% on the confusion-model typos, 99.8% and 100.0% on the confusions, 85.2% and 97.5% on the slips. Frequencies are stored as powers of 1.25, which costs nothing measurable; powers of 2 saved 45 KB and cost 0.5 points.
+A speller holds the stems and their bases (191,973 keys, about 0.8 MB gzipped), the rules, and the counted words with their frequencies. The full speller counts the 238,761 correct words seen 3 or more times; the web speller only the 111,486 seen 10 or more times. On the sets above the web speller scores within 0.2 points of the full one: 95.2% and 98.4% on the confusion-model typos, 99.8% and 100.0% on the confusions, 85.2% and 97.5% on the slips. Frequencies are stored as powers of 1.25, which costs nothing measurable; powers of 2 saved 45 KB and cost 0.5 points.
 
 ## How it works
 
@@ -165,7 +165,7 @@ ZWJ and ZWNJ cost nothing: normalization removes them before any comparison. A s
 
 1. The suffix is right and the stem is wrong (ಮಾರಗಳಲ್ಲಿ): 1 walk of the stems with the whole word. Each column of the distance table is a prefix of the word, so wherever the word could split into a base and a suffix, that column prices the stem found against the base, and the suggestion keeps the writer's suffix.
 2. The stem is right and the suffix is wrong (ಮರಗಳಲ್ಲು): the forms of each stem of 2 or more aksharas that the word starts with.
-3. Everything else: a walk of the 238,677 correct words seen 3 or more times in the training text.
+3. Everything else: a walk of the 238,761 correct words seen 3 or more times in the training text.
 
 Every candidate is a word the speller accepts. They are ranked by edit cost plus 0.08 times the negative log of their frequency, a weight chosen on misspellings of training-split words. A form too rare to be counted gets an estimate from its stem's and its suffix's frequencies. The affix file can name the words a whole misspelling gets first, as Hunspell's anchored `REP ^miss$ word` rules do; kannada-spell uses them so that ತಹಸಿಲ್ದಾರ್ and its neighbors get the standard ತಹಶೀಲ್ದಾರ್ first and the accepted ತಹಸೀಲ್ದಾರ್ second.
 
