@@ -5,6 +5,7 @@
 
 pub const VIRAMA: char = '\u{0CCD}';
 pub const ANUSVARA: char = '\u{0C82}';
+pub const DIGIT_ZERO: char = '\u{0CE6}';
 pub const ZWNJ: char = '\u{200C}';
 pub const ZWJ: char = '\u{200D}';
 
@@ -48,6 +49,33 @@ pub fn is_word_char(c: char) -> bool {
                 | ZWNJ
                 | ZWJ
         )
+}
+
+/// True for a Kannada zero typed for the anusvara, which looks the same: ಸ೦ಗೀತ for ಸಂಗೀತ. It
+/// stands where an anusvara can, and a letter follows, so it cannot be part of a number.
+fn is_zero_for_anusvara(previous: char, c: char, next: Option<char>) -> bool {
+    c == DIGIT_ZERO
+        && (is_letter(previous) || is_vowel_sign(previous))
+        && next.is_some_and(is_letter)
+}
+
+/// `word` with each zero typed for an anusvara replaced, or `None` when it has none.
+///
+/// ```
+/// use kannada_spell::text::with_anusvaras;
+/// assert_eq!(with_anusvaras("ಸ\u{0CE6}ಗೀತ").as_deref(), Some("ಸಂಗೀತ"));
+/// assert_eq!(with_anusvaras("ಸಂಗೀತ"), None);
+/// ```
+pub fn with_anusvaras(word: &str) -> Option<String> {
+    let mut previous = ' ';
+    let mut chars = word.chars().peekable();
+    let mut out = String::with_capacity(word.len());
+    while let Some(c) = chars.next() {
+        let zero = is_zero_for_anusvara(previous, c, chars.peek().copied());
+        previous = if zero { ANUSVARA } else { c };
+        out.push(previous);
+    }
+    (out != word).then_some(out)
 }
 
 /// The key a word is looked up by: the kannadi canonical form without zero-width joiners.
@@ -118,14 +146,16 @@ pub struct Token<'a> {
 /// The Kannada words of `text` that a spell checker should look at. A run of Kannada
 /// written straight after a digit or a Latin letter is a suffix on a number or a
 /// foreign word (೧೯೯೦ರಲ್ಲಿ, 2020ರ), so it is skipped; leading signs and joiners are
-/// dropped. These are the tokens the word counts in the evaluation were made from.
+/// dropped. A zero typed for an anusvara stays inside its word. Otherwise these are the
+/// tokens the word counts in the evaluation were made from.
 pub fn tokens(text: &str) -> Vec<Token<'_>> {
     let mut out = Vec::new();
     let mut previous = ' ';
     let mut start: Option<(usize, usize, char)> = None;
     let mut pos16 = 0;
     for (i, c) in text.char_indices().chain([(text.len(), ' ')]) {
-        let word = i < text.len() && is_word_char(c);
+        let next = || text[i..].chars().nth(1);
+        let word = i < text.len() && (is_word_char(c) || is_zero_for_anusvara(previous, c, next()));
         match (word, start) {
             (true, None) => start = Some((i, pos16, previous)),
             (false, Some((s, s16, before))) => {
@@ -168,6 +198,14 @@ mod tests {
     #[test]
     fn skips_suffixes_on_numbers_and_latin_words() {
         assert_eq!(words("೧೯೯೦ರಲ್ಲಿ 2020ರ BBCಯ ಮರ"), ["ಮರ"]);
+    }
+
+    #[test]
+    fn a_zero_typed_for_an_anusvara_stays_in_the_word() {
+        assert_eq!(words("ಎ೦ದು ಹಿ೦ದೂ"), ["ಎ೦ದು", "ಹಿ೦ದೂ"]);
+        assert_eq!(words("೧೦ರ ರೂ೦೫ ಮರ೦ ೨೦೦೦ದ"), ["ರೂ", "ಮರ"]);
+        assert_eq!(with_anusvaras("ಸ೦ಬ೦ಧ").as_deref(), Some("ಸಂಬಂಧ"));
+        assert_eq!(with_anusvaras("೧೦ರ"), None);
     }
 
     #[test]

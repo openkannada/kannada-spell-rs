@@ -135,6 +135,8 @@ Each stem is stored in a finite-state map (the [`fst`](https://crates.io/crates/
 
 Words are looked up in the [kannadi](https://github.com/openkannada/kannadi) canonical form ([NORMALIZATION.md](https://github.com/openkannada/kannadi/blob/main/NORMALIZATION.md)) without zero-width joiners, so a word typed with a joiner or with a vowel sign in 2 parts is not flagged. A sign typed twice (ಮರಗಳಲ್ಲಿಿ) is flagged, because the writer sees it drawn on a dotted circle, and the word without it is the first suggestion.
 
+The Kannada zero ೦ looks the same as the anusvara, and keyboards and OCR put it in words: ಎ೦ದು for ಎಂದು. A zero between a letter or vowel sign and a letter is read as an anusvara, so the word is flagged whole and the first suggestion is the same word with ಂ. Other zeros stay digits: ೧೦ರಂದು and ರೂ೧೦೦ are left alone. Of 462 words that Kannada Wikipedia editors corrected this way, on 3,904 pages, 99.6% are flagged and 98.9% get the editor's word first.
+
 The maps store words as aksharas, not code points: every akshara (ಕ, ನ್ನ, ಸ್ತ್ರೀ) has a 16-bit id, 4,886 in all, and a word is its ids, 2 bytes each. The ids are sorted, so the aksharas that start with 1 letter have neighboring ids.
 
 ### Suggestions

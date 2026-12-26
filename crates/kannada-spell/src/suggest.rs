@@ -21,7 +21,7 @@ use crate::alphabet::aksharas;
 use crate::cost::char_distance;
 use crate::distance::{Query, cell_cost};
 use crate::speller::{Speller, Split};
-use crate::text::key;
+use crate::text::{key, with_anusvaras};
 
 /// Knobs for [`Speller::suggest_with`]. The defaults were tuned on typos made from the
 /// training text, not on the evaluation sets.
@@ -71,6 +71,13 @@ impl Speller {
     pub fn suggest(&self, word: &str, limit: usize) -> Vec<String> {
         if self.check(word) {
             return Vec::new();
+        }
+        if let Some(word) = with_anusvaras(word) {
+            return if self.check(&word) {
+                vec![word]
+            } else {
+                self.suggest(&word, limit)
+            };
         }
         self.suggest_with(word, &Tuning::default())
             .into_iter()
@@ -463,6 +470,26 @@ mod tests {
         assert!(!s.check("ಮರಗಳಲ್ಲಿಿ"));
         assert_eq!(s.suggest("ಮರಗಳಲ್ಲಿಿ", 1), ["ಮರಗಳಲ್ಲಿ"]);
         assert_eq!(s.check_text("ಮರ ಮರಗಳಲ್ಲಿಿ").len(), 1);
+    }
+
+    #[test]
+    fn a_zero_typed_for_an_anusvara_is_marked_and_corrected() {
+        let dic = "2\nಸಂಗೀತ po:n\nಸರಗೀತ po:n\n";
+        let s = compile(
+            AFF,
+            &[DicSource {
+                name: "t",
+                text: dic,
+            }],
+            None,
+            Options { min_form_count: 1 },
+        )
+        .unwrap();
+        let marked = s.check_text("ಸಂಗೀತ ಸ೦ಗೀತ");
+        assert_eq!(marked.len(), 1);
+        assert_eq!(marked[0].word, "ಸ೦ಗೀತ");
+        assert_eq!(s.suggest("ಸ೦ಗೀತ", 5), ["ಸಂಗೀತ"]);
+        assert_eq!(s.suggest("ಸ೦ಗಿತ", 1), ["ಸಂಗೀತ"]);
     }
 
     #[test]
