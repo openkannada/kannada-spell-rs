@@ -123,13 +123,13 @@ Checking is far under the 1 ms goal. Suggesting meets the 10 ms goal for the med
 | `kn_IN.kspell`, the full speller | 7.3 MB | 2.6 MB | 2.18 MB |
 | `kn_IN-web.kspell`, for the web | 6.4 MB | 2.06 MB | 1.71 MB |
 
-A speller holds the stems and their bases (191,973 keys, about 0.8 MB gzipped), the rules, and the counted words with their frequencies. The full speller counts the 238,761 correct words seen 3 or more times; the web speller only the 111,486 seen 10 or more times. On the sets above the web speller scores within 0.2 points of the full one: 95.2% and 98.4% on the confusion-model typos, 99.8% and 100.0% on the confusions, 85.2% and 97.5% on the slips. Frequencies are stored as powers of 1.25, which costs nothing measurable; powers of 2 saved 45 KB and cost 0.5 points.
+A speller holds the stems and their bases (191,973 keys, about 0.8 MB gzipped), the rules, and the counted words with their frequencies. The full speller counts the 238,761 correct words seen 3 or more times; the web speller only the 111,499 seen 10 or more times. On the sets above the web speller scores within 0.2 points of the full one: 95.2% and 98.4% on the confusion-model typos, 99.8% and 100.0% on the confusions, 85.2% and 97.5% on the slips. Frequencies are stored as powers of 1.25, which costs nothing measurable; powers of 2 saved 45 KB and cost 0.5 points.
 
 ## How it works
 
 ### The lexicon and analysis
 
-The stems, their inflection classes and the suffix rules come from [kannada-spell](https://github.com/openkannada/kannada-spell), whose kannada-morph crate describes Kannada noun and verb inflection once, as paradigms with sandhi rules, and writes them as a Hunspell dictionary: 173,446 stems and 64,982 suffix rules in 18 classes. This engine compiles those files; it does not describe inflection a second time.
+The stems, their inflection classes and the suffix rules come from [kannada-spell](https://github.com/openkannada/kannada-spell), whose kannada-morph crate describes Kannada noun and verb inflection once, as paradigms with sandhi rules, and writes them as a Hunspell dictionary: 173,326 stems and 66,232 suffix rules in 18 classes. This engine compiles those files; it does not describe inflection a second time.
 
 Each stem is stored in a finite-state map (the [`fst`](https://crates.io/crates/fst) crate) under every base a rule makes of it: ಕಾಡು is stored as ಕಾಡು and, for the suffixes that drop its ು, as ಕಾಡ. The suffixes are in a second map, keyed by their bytes reversed, so 1 pass over the end of a word finds every suffix it could end in. A word is checked by trying each such split: is the rest a stored base, and does a rule of that stem's class join them? The answer comes with its reading (ಮರ+n+pl+loc), and `kannada-spell analyze` prints every reading.
 
