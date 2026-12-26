@@ -530,10 +530,13 @@ mod tests {
             SFX Nl ್ ಿದ್ದಾರೆ ್ is:|ಇರು+v+pres.3p\nSFX Nl ್ ಿದ್ದರು ್ is:|ಇರು+v+past.3p\n\
             SFX Nl ್ ಿದೆ ್ is:|ಇರು+v+pres.3sn\n# VerbParticiple\nSFX Vc Y 3\n\
             SFX Vc ು ಿದ್ದಾರೆ ು is:+cp|ಇರು+v+pres.3p\nSFX Vc ು ಿದ್ದರು ು is:+cp|ಇರು+v+past.3p\n\
-            SFX Vc ು ಿದೆ ು is:+cp|ಇರು+v+pres.3sn\n";
+            SFX Vc ು ಿದೆ ು is:+cp|ಇರು+v+pres.3sn\n\
+            # Verb\nSFX Vb Y 2\nSFX Vb ು ಲಿದ್ದಾರೆ ು is:+inf|ಇರು+v+pres.3p\n\
+            SFX Vb ು ದಿದ್ದರು ು is:+neg.cp|ಇರು+v+past.3p\n";
         let source = DicSource {
             name: "test",
-            text: "3\nಬಂದ್/Nl po:n\nಡಾಕ್ಟರ್/Nl po:n\nಬಂದು/Vc st:ಬರು po:v\n",
+            text: "6\nಬಂದ್/Nl po:n\nಡಾಕ್ಟರ್/Nl po:n\nಬಂದು/Vc st:ಬರು po:v\n\
+                ಕಾಣು/Vb po:v\nಕಾಣಲ್/Nl po:n\nಕಾಣದ್/Nl po:n\n",
         };
         let s = compile(aff, &[source], None, Options::default()).unwrap();
         let readings = |word: &str| -> Vec<String> {
@@ -543,6 +546,8 @@ mod tests {
         assert_eq!(readings("ಬಂದಿದ್ದರು"), ["ಬರು+v+cp|ಇರು+v+past.3p"]);
         assert_eq!(readings("ಡಾಕ್ಟರಿದ್ದಾರೆ"), ["ಡಾಕ್ಟರ್+n|ಇರು+v+pres.3p"]);
         assert_eq!(readings("ಬಂದಿದೆ").len(), 2);
+        assert_eq!(readings("ಕಾಣಲಿದ್ದಾರೆ"), ["ಕಾಣು+v+inf|ಇರು+v+pres.3p"]);
+        assert_eq!(readings("ಕಾಣದಿದ್ದರು"), ["ಕಾಣು+v+neg.cp|ಇರು+v+past.3p"]);
     }
 
     #[test]

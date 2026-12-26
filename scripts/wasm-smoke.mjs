@@ -33,6 +33,14 @@ for (const miss of ["ತಹಶಿಲ್ದಾರ್", "ತಹಸಿಲ್ದಾ�
 assert.deepEqual(speller.suggest("ಮರಗಳಲ್ಲಿ"), []);
 assert.deepEqual(speller.analyze("ಮರಗಳಲ್ಲಿ")[0], { lemma: "ಮರ", pos: "n", tags: "+pl+loc" });
 assert.deepEqual(speller.analyze("ಬಂದಿದ್ದಾರೆ"), [{ lemma: "ಬರು", pos: "v", tags: "+cp|ಇರು+v+pres.3p" }]);
+// Past forms spelled like a noun: ಕೊಟ್ಟು, ಸಿಕ್ಕು and ಬಂದ್ are nouns too.
+for (const past of ["ಬಂದ", "ತಂದ", "ನಿಂತ", "ಕೊಂದ", "ಕಂಡ", "ಸಿಕ್ಕ", "ಕೊಟ್ಟ", "ಇಟ್ಟ", "ಪಟ್ಟ", "ಬಿಟ್ಟ", "ಹೊತ್ತ", "ಕಾಣದ", "ಬರಲ"]) {
+  for (const are of ["ಿದ್ದಾರೆ", "ಿದ್ದರು"]) {
+    const readings = speller.analyze(past + are);
+    assert.ok(readings.length > 0 && readings.every((r) => r.pos === "v"), past + are);
+  }
+}
+assert.deepEqual([...new Set(speller.analyze("ಉಳಿದ").map((r) => r.lemma))], ["ಉಳಿ"]);
 
 const text = "😀 ಇದು ಮರಗಳಲ್ಲೀ ಇದೆ";
 const marks = speller.checkText(text);

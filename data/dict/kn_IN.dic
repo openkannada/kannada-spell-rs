@@ -1,4 +1,4 @@
-144095
+144110
 ಅ po:n
 ಅ po:x
 ಅಂ po:n
@@ -20636,6 +20636,7 @@
 ಉತ್ಖಾತ/Na po:n
 ಉತ್ತ/Nm po:n
 ಉತ್ತ/Px po:x
+ಉತ್ತ/Vp st:ಉಳು po:v
 ಉತ್ತಂಡ/Na po:n
 ಉತ್ತಂಭಿತ/Aj po:adj
 ಉತ್ತಂಸ/Na po:n
@@ -20806,9 +20807,20 @@
 ಉತ್ತಾಳ/Na po:n
 ಉತ್ತಾಳಗಮನ/Na po:n
 ಉತ್ತಾಳತೆ/Ne po:n
+ಉತ್ತಿತಂತೆ st:ಉಳು po:v is:+past.3sn+hearsay
+ಉತ್ತಿತು st:ಉಳು po:v is:+past.3sn
+ಉತ್ತಿತೆಂದು st:ಉಳು po:v is:+past.3sn|ಎನ್ನು+v+cp
+ಉತ್ತಿತೆಂದೂ st:ಉಳು po:v is:+past.3sn|ಎನ್ನು+v+cp+also
+ಉತ್ತಿತೆಂಬ st:ಉಳು po:v is:+past.3sn|ಎನ್ನು+v+rel.npst
+ಉತ್ತಿತೆಂಬುದನ್ನು st:ಉಳು po:v is:+past.3sn|ಎನ್ನು+v+vn+acc
+ಉತ್ತಿತೆನ್ನುವ st:ಉಳು po:v is:+past.3sn|ಎನ್ನು+v+rel.npst
+ಉತ್ತಿತೆನ್ನುವುದನ್ನು st:ಉಳು po:v is:+past.3sn|ಎನ್ನು+v+vn+acc
+ಉತ್ತಿತೇ st:ಉಳು po:v is:+past.3sn+emph
+ಉತ್ತಿತೋ st:ಉಳು po:v is:+past.3sn+doubt
 ಉತ್ತೀರ್ಣ/Na po:n
 ಉತ್ತೀರ್ಣತೆ/Ne po:n
 ಉತ್ತು/Px po:x
+ಉತ್ತು/Vc st:ಉಳು po:v
 ಉತ್ತುಂಗ/Aj po:adj
 ಉತ್ತುಂಗ/Na po:n
 ಉತ್ತುಂಗಕುಚೆ/Ne po:n
@@ -23217,7 +23229,7 @@
 ಉಳಿಸು/Vb po:v
 ಉಳಿಸೆಂಡು/Nu po:n
 ಉಳಿಹು/Vb po:v
-ಉಳು/Vb po:v
+ಉಳು/Vr po:v
 ಉಳುಂದೋಗರೆ/Ne po:n
 ಉಳುಕ/Na po:n
 ಉಳುಕಲು/Nu po:n
@@ -138642,6 +138654,9 @@
 ಹತ್ತಿಟ್ಟು/Vc st:ಹತ್ತಿಡು po:v
 ಹತ್ತಿಡು/Vr po:v
 ಹತ್ತಿರ/Px po:postp
+ಹತ್ತಿರಕ್ಕೆ/Px st:ಹತ್ತಿರ po:postp is:+dat
+ಹತ್ತಿರದ st:ಹತ್ತಿರ po:postp is:+gen
+ಹತ್ತಿರದಲ್ಲಿ/Px st:ಹತ್ತಿರ po:postp is:+loc
 ಹತ್ತಿರು/Aj po:adj
 ಹತ್ತಿರು/Nd po:n
 ಹತ್ತಿರೆ/Aj po:adj

@@ -118,18 +118,18 @@ Checking is far under the 1 ms goal. Suggesting meets the 10 ms goal for the med
 
 | File | Size | Gzipped | Brotli |
 | --- | --- | --- | --- |
-| `kannada_spell_wasm_bg.wasm` | 382 KB | 169 KB | |
+| `kannada_spell_wasm_bg.wasm` | 386 KB | 170 KB | |
 | `kannada_spell_wasm.js` | 14 KB | 4 KB | |
-| `kn_IN.kspell`, the full speller | 7.3 MB | 2.6 MB | 2.18 MB |
+| `kn_IN.kspell`, the full speller | 7.3 MB | 2.6 MB | 2.19 MB |
 | `kn_IN-web.kspell`, for the web | 6.4 MB | 2.06 MB | 1.71 MB |
 
-A speller holds the stems and their bases (191,973 keys, about 0.8 MB gzipped), the rules, and the counted words with their frequencies. The full speller counts the 238,761 correct words seen 3 or more times; the web speller only the 111,499 seen 10 or more times. On the sets above the web speller scores within 0.2 points of the full one: 95.2% and 98.4% on the confusion-model typos, 99.8% and 100.0% on the confusions, 85.2% and 97.5% on the slips. Frequencies are stored as powers of 1.25, which costs nothing measurable; powers of 2 saved 45 KB and cost 0.5 points.
+A speller holds the stems and their bases (191,984 keys, about 0.8 MB gzipped), the rules, and the counted words with their frequencies. The full speller counts the 238,762 correct words seen 3 or more times; the web speller only the 111,500 seen 10 or more times. On the sets above the web speller scores within 0.2 points of the full one: 95.2% and 98.4% on the confusion-model typos, 99.8% and 100.0% on the confusions, 85.2% and 97.5% on the slips. Frequencies are stored as powers of 1.25, which costs nothing measurable; powers of 2 saved 45 KB and cost 0.5 points.
 
 ## How it works
 
 ### The lexicon and analysis
 
-The stems, their inflection classes and the suffix rules come from [kannada-spell](https://github.com/openkannada/kannada-spell), whose kannada-morph crate describes Kannada noun and verb inflection once, as paradigms with sandhi rules, and writes them as a Hunspell dictionary: 173,326 stems and 66,232 suffix rules in 18 classes. This engine compiles those files; it does not describe inflection a second time.
+The stems, their inflection classes and the suffix rules come from [kannada-spell](https://github.com/openkannada/kannada-spell), whose kannada-morph crate describes Kannada noun and verb inflection once, as paradigms with sandhi rules, and writes them as a Hunspell dictionary: 173,339 stems and 66,232 suffix rules in 18 classes. This engine compiles those files; it does not describe inflection a second time.
 
 Each stem is stored in a finite-state map (the [`fst`](https://crates.io/crates/fst) crate) under every base a rule makes of it: ಕಾಡು is stored as ಕಾಡು and, for the suffixes that drop its ು, as ಕಾಡ. The suffixes are in a second map, keyed by their bytes reversed, so 1 pass over the end of a word finds every suffix it could end in. A word is checked by trying each such split: is the rest a stored base, and does a rule of that stem's class join them? The answer comes with its reading (ಮರ+n+pl+loc), and `kannada-spell analyze` prints every reading.
 
@@ -165,7 +165,7 @@ ZWJ and ZWNJ cost nothing: normalization removes them before any comparison. A s
 
 1. The suffix is right and the stem is wrong (ಮಾರಗಳಲ್ಲಿ): 1 walk of the stems with the whole word. Each column of the distance table is a prefix of the word, so wherever the word could split into a base and a suffix, that column prices the stem found against the base, and the suggestion keeps the writer's suffix.
 2. The stem is right and the suffix is wrong (ಮರಗಳಲ್ಲು): the forms of each stem of 2 or more aksharas that the word starts with.
-3. Everything else: a walk of the 238,761 correct words seen 3 or more times in the training text.
+3. Everything else: a walk of the 238,762 correct words seen 3 or more times in the training text.
 
 Every candidate is a word the speller accepts. They are ranked by edit cost plus 0.08 times the negative log of their frequency, a weight chosen on misspellings of training-split words. A form too rare to be counted gets an estimate from its stem's and its suffix's frequencies. The affix file can name the words a whole misspelling gets first, as Hunspell's anchored `REP ^miss$ word` rules do; kannada-spell uses them so that ತಹಸಿಲ್ದಾರ್ and its neighbors get the standard ತಹಶೀಲ್ದಾರ್ first and the accepted ತಹಸೀಲ್ದಾರ್ second.
 
