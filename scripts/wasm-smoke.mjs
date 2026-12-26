@@ -19,7 +19,7 @@ assert.equal(speller.check("ಮರಗಳಲ್ಲೀ"), false);
 for (const word of ["ತಹಶೀಲ್ದಾರ್", "ತಹಸೀಲ್ದಾರ್", "ಗ್ರಾಮಪಂಚಾಯಿತಿಯಲ್ಲಿ", "ಶಿಕ್ಷಣಾಧಿಕಾರಿಗಳು"]) {
   assert.equal(speller.check(word), true, `government writing word ${word}`);
 }
-for (const word of ["ಹೊರಟು", "ಮಾಡುವಂತಿಲ್ಲ", "ಬಿಟ್ಟುಕೊಟ್ಟಿದೆ", "ಅಣ್ಣಂದಿರ", "ನಾನಿಲ್ಲ", "ಮಾಡಿಕೊಳ್ಳಲಾಯಿತು"]) {
+for (const word of ["ಹೊರಟು", "ಮಾಡುವಂತಿಲ್ಲ", "ಬಿಟ್ಟುಕೊಟ್ಟಿದೆ", "ಅಣ್ಣಂದಿರ", "ನಾನಿಲ್ಲ", "ಹಾಕಿಕೊಳ್ಳಲಾಯಿತು"]) {
   assert.equal(speller.check(word), true, `everyday word ${word}`);
 }
 for (const word of ["ಹೊರಡಿದ", "ಅಣ್ಣಂದಿರಿನ", "ಸಾಧ್ಯತೆಯಿು"]) {
