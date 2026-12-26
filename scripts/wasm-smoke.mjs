@@ -19,6 +19,12 @@ assert.equal(speller.check("ಮರಗಳಲ್ಲೀ"), false);
 for (const word of ["ತಹಶೀಲ್ದಾರ್", "ತಹಸೀಲ್ದಾರ್", "ಗ್ರಾಮಪಂಚಾಯಿತಿಯಲ್ಲಿ", "ಶಿಕ್ಷಣಾಧಿಕಾರಿಗಳು"]) {
   assert.equal(speller.check(word), true, `government writing word ${word}`);
 }
+for (const word of ["ಹೊರಟು", "ಮಾಡುವಂತಿಲ್ಲ", "ಬಿಟ್ಟುಕೊಟ್ಟಿದೆ", "ಅಣ್ಣಂದಿರ"]) {
+  assert.equal(speller.check(word), true, `verb and family word ${word}`);
+}
+for (const word of ["ಹೊರಡಿದ", "ಅಣ್ಣಂದಿರಿನ", "ಸಾಧ್ಯತೆಯಿು"]) {
+  assert.equal(speller.check(word), false, `malformed word ${word}`);
+}
 assert.equal(speller.check("ಪ್ರೊಕ್ಯೂರಮೆಂಟ"), false, "font conversion damage stays out");
 assert.equal(speller.suggest("ಮರಗಳಲ್ಲೀ", 5)[0], "ಮರಗಳಲ್ಲಿ");
 for (const miss of ["ತಹಶಿಲ್ದಾರ್", "ತಹಸಿಲ್ದಾರ್"]) {

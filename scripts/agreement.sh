@@ -7,6 +7,8 @@
 # frequency list. The export differs from data/dict/ only in stems normalized on the way in.
 #   scripts/agreement.sh [kannada-spell binary]
 set -euo pipefail
+# In a UTF-8 locale, sort -u on macOS drops most Kannada words as duplicates.
+export LC_ALL=C
 cd "$(dirname "$0")/.."
 bin=${1:-${CARGO_TARGET_DIR:-target}/release/kannada-spell}
 tmp=$(mktemp -d)
@@ -17,7 +19,7 @@ trap 'rm -rf "$tmp"' EXIT
 } | "$bin" counts | cut -f1 | sort -u > "$tmp/words"
 "$bin" check --data dist/kn_IN.kspell < "$tmp/words" | cut -f3 | sort -u > "$tmp/engine"
 "$bin" export --data dist/kn_IN.kspell --out "$tmp/kn_IN" > /dev/null
-hunspell -d "$tmp/kn_IN,$tmp/kn_IN-wikipedia,$tmp/kn_IN-government" -l < "$tmp/words" | sort -u > "$tmp/hunspell"
+hunspell -i utf-8 -d "$tmp/kn_IN,$tmp/kn_IN-wikipedia,$tmp/kn_IN-government" -l < "$tmp/words" | sort -u > "$tmp/hunspell"
 words=$(wc -l < "$tmp/words" | tr -d " ")
 if ! diff "$tmp/engine" "$tmp/hunspell" > "$tmp/diff"; then
   echo "The engine and Hunspell disagree on $(grep -c '^[<>]' "$tmp/diff") of $words words (< engine rejects, > Hunspell rejects):"
