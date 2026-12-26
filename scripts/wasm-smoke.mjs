@@ -25,9 +25,16 @@ for (const word of ["ಹೊರಟು", "ಮಾಡುವಂತಿಲ್ಲ", "ಬ
 for (const word of ["ಮಾನ್ಯರೆ", "ಶಾಖಾ", "ಬೇಕಾದದ್ದು", "ವಾಸವಾಗಿದ್ದೀರಿ", "ಕ್ಷೇಮವಾಗಿದ್ದೇವೆ", "ಕ್ಷೇಮವಾಗಿದ್ದೀರೆಂದು"]) {
   assert.equal(speller.check(word), true, `letter word ${word}`);
 }
+for (const word of ["ಯತ್ನಿಸಿದನಾದರೂ", "ಮಾಡಿದರೇನು", "ಮಾಡಿತೆಂದರೆ", "ಧರ್ಮವೆಂದರೇನು", "ಕತ್ತಲಾದರೇನು"]) {
+  assert.equal(speller.check(word), true, `joined word ${word}`);
+}
+for (const word of ["ಪ್ರದೀಪನು", "ದಸರಾದಂತೆ", "ನೆಂಟಸ್ತರು"]) {
+  assert.equal(speller.check(word), true, `name or person ${word}`);
+}
 for (const word of ["ಹೊರಡಿದ", "ಅಣ್ಣಂದಿರಿನ", "ಸಾಧ್ಯತೆಯಿು"]) {
   assert.equal(speller.check(word), false, `malformed word ${word}`);
 }
+assert.equal(speller.check("ನಗನು"), false, "a jewel, ನಗ, takes no person's endings");
 assert.equal(speller.check("ಪ್ರೊಕ್ಯೂರಮೆಂಟ"), false, "font conversion damage stays out");
 assert.equal(speller.suggest("ಮರಗಳಲ್ಲೀ", 5)[0], "ಮರಗಳಲ್ಲಿ");
 for (const miss of ["ತಹಶಿಲ್ದಾರ್", "ತಹಸಿಲ್ದಾರ್"]) {
