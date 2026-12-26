@@ -32,6 +32,7 @@ for (const miss of ["ತಹಶಿಲ್ದಾರ್", "ತಹಸಿಲ್ದಾ�
 }
 assert.deepEqual(speller.suggest("ಮರಗಳಲ್ಲಿ"), []);
 assert.deepEqual(speller.analyze("ಮರಗಳಲ್ಲಿ")[0], { lemma: "ಮರ", pos: "n", tags: "+pl+loc" });
+assert.deepEqual(speller.analyze("ಬಂದಿದ್ದಾರೆ"), [{ lemma: "ಬರು", pos: "v", tags: "+cp|ಇರು+v+pres.3p" }]);
 
 const text = "😀 ಇದು ಮರಗಳಲ್ಲೀ ಇದೆ";
 const marks = speller.checkText(text);

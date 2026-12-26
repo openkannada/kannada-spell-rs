@@ -152,6 +152,17 @@ impl std::fmt::Display for Analysis {
     }
 }
 
+/// Drops "they are a strike" from ಬಂದಿದ್ದಾರೆ, "they have come": ಇದ್ದಾರೆ and ಇದ್ದರು are said of people,
+/// and the verb is meant wherever it fits.
+fn drop_nouns_as_people(found: &mut Vec<Analysis>) {
+    let people = |a: &Analysis, pos: &str, joined: &str| {
+        a.pos == pos && matches!(a.tags.strip_prefix(joined), Some("+pres.3p" | "+past.3p"))
+    };
+    if found.iter().any(|a| people(a, "v", "+cp|ಇರು+v")) {
+        found.retain(|a| !people(a, "n", "|ಇರು+v"));
+    }
+}
+
 /// How a word split: an entry, the strip its base took, and the rule, or none for the bare stem.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) struct Split {
@@ -493,6 +504,7 @@ impl Speller {
             false
         });
         let mut out: Vec<Analysis> = splits.into_iter().map(|s| self.reading(&k, s)).collect();
+        drop_nouns_as_people(&mut out);
         out.sort();
         out.dedup();
         out

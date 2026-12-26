@@ -525,6 +525,27 @@ mod tests {
     }
 
     #[test]
+    fn a_verb_joined_to_to_be_wins_over_a_noun() {
+        let aff = "SET UTF-8\nFLAG long\n# Noun(Loan)\nSFX Nl Y 3\n\
+            SFX Nl ್ ಿದ್ದಾರೆ ್ is:|ಇರು+v+pres.3p\nSFX Nl ್ ಿದ್ದರು ್ is:|ಇರು+v+past.3p\n\
+            SFX Nl ್ ಿದೆ ್ is:|ಇರು+v+pres.3sn\n# VerbParticiple\nSFX Vc Y 3\n\
+            SFX Vc ು ಿದ್ದಾರೆ ು is:+cp|ಇರು+v+pres.3p\nSFX Vc ು ಿದ್ದರು ು is:+cp|ಇರು+v+past.3p\n\
+            SFX Vc ು ಿದೆ ು is:+cp|ಇರು+v+pres.3sn\n";
+        let source = DicSource {
+            name: "test",
+            text: "3\nಬಂದ್/Nl po:n\nಡಾಕ್ಟರ್/Nl po:n\nಬಂದು/Vc st:ಬರು po:v\n",
+        };
+        let s = compile(aff, &[source], None, Options::default()).unwrap();
+        let readings = |word: &str| -> Vec<String> {
+            s.analyze(word).iter().map(ToString::to_string).collect()
+        };
+        assert_eq!(readings("ಬಂದಿದ್ದಾರೆ"), ["ಬರು+v+cp|ಇರು+v+pres.3p"]);
+        assert_eq!(readings("ಬಂದಿದ್ದರು"), ["ಬರು+v+cp|ಇರು+v+past.3p"]);
+        assert_eq!(readings("ಡಾಕ್ಟರಿದ್ದಾರೆ"), ["ಡಾಕ್ಟರ್+n|ಇರು+v+pres.3p"]);
+        assert_eq!(readings("ಬಂದಿದೆ").len(), 2);
+    }
+
+    #[test]
     fn counts_give_frequencies() {
         let counts = "# test\nಮರವನ್ನು\t10\nಮರ\t5\nಕಾಡನ್ನು\t2\nಗಗಗ\t7\n";
         let s = compile(
