@@ -19,6 +19,15 @@ assert.equal(speller.check("ಮರಗಳಲ್ಲೀ"), false);
 for (const word of ["ತಹಶೀಲ್ದಾರ್", "ತಹಸೀಲ್ದಾರ್", "ಗ್ರಾಮಪಂಚಾಯಿತಿಯಲ್ಲಿ", "ಶಿಕ್ಷಣಾಧಿಕಾರಿಗಳು"]) {
   assert.equal(speller.check(word), true, `government writing word ${word}`);
 }
+for (const word of ["ಹೊರಟು", "ಮಾಡುವಂತಿಲ್ಲ", "ಬಿಟ್ಟುಕೊಟ್ಟಿದೆ", "ಅಣ್ಣಂದಿರ", "ನಾನಿಲ್ಲ", "ಹಾಕಿಕೊಳ್ಳಲಾಯಿತು"]) {
+  assert.equal(speller.check(word), true, `everyday word ${word}`);
+}
+for (const word of ["ಮಾನ್ಯರೆ", "ಶಾಖಾ", "ಬೇಕಾದದ್ದು", "ವಾಸವಾಗಿದ್ದೀರಿ", "ಕ್ಷೇಮವಾಗಿದ್ದೇವೆ", "ಕ್ಷೇಮವಾಗಿದ್ದೀರೆಂದು"]) {
+  assert.equal(speller.check(word), true, `letter word ${word}`);
+}
+for (const word of ["ಹೊರಡಿದ", "ಅಣ್ಣಂದಿರಿನ", "ಸಾಧ್ಯತೆಯಿು"]) {
+  assert.equal(speller.check(word), false, `malformed word ${word}`);
+}
 assert.equal(speller.check("ಪ್ರೊಕ್ಯೂರಮೆಂಟ"), false, "font conversion damage stays out");
 assert.equal(speller.suggest("ಮರಗಳಲ್ಲೀ", 5)[0], "ಮರಗಳಲ್ಲಿ");
 for (const miss of ["ತಹಶಿಲ್ದಾರ್", "ತಹಸಿಲ್ದಾರ್"]) {
@@ -26,6 +35,15 @@ for (const miss of ["ತಹಶಿಲ್ದಾರ್", "ತಹಸಿಲ್ದಾ�
 }
 assert.deepEqual(speller.suggest("ಮರಗಳಲ್ಲಿ"), []);
 assert.deepEqual(speller.analyze("ಮರಗಳಲ್ಲಿ")[0], { lemma: "ಮರ", pos: "n", tags: "+pl+loc" });
+assert.deepEqual(speller.analyze("ಬಂದಿದ್ದಾರೆ"), [{ lemma: "ಬರು", pos: "v", tags: "+cp|ಇರು+v+pres.3p" }]);
+// Past forms spelled like a noun: ಕೊಟ್ಟು, ಸಿಕ್ಕು and ಬಂದ್ are nouns too.
+for (const past of ["ಬಂದ", "ತಂದ", "ನಿಂತ", "ಕೊಂದ", "ಕಂಡ", "ಸಿಕ್ಕ", "ಕೊಟ್ಟ", "ಇಟ್ಟ", "ಪಟ್ಟ", "ಬಿಟ್ಟ", "ಹೊತ್ತ", "ಕಾಣದ", "ಬರಲ"]) {
+  for (const are of ["ಿದ್ದಾರೆ", "ಿದ್ದರು"]) {
+    const readings = speller.analyze(past + are);
+    assert.ok(readings.length > 0 && readings.every((r) => r.pos === "v"), past + are);
+  }
+}
+assert.deepEqual([...new Set(speller.analyze("ಉಳಿದ").map((r) => r.lemma))], ["ಉಳಿ"]);
 
 const text = "😀 ಇದು ಮರಗಳಲ್ಲೀ ಇದೆ";
 const marks = speller.checkText(text);

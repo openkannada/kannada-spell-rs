@@ -525,6 +525,47 @@ mod tests {
     }
 
     #[test]
+    fn a_verb_joined_to_to_be_wins_over_a_noun() {
+        let aff = "SET UTF-8\nFLAG long\n# Noun(Loan)\nSFX Nl Y 3\n\
+            SFX Nl ್ ಿದ್ದಾರೆ ್ is:|ಇರು+v+pres.3p\nSFX Nl ್ ಿದ್ದರು ್ is:|ಇರು+v+past.3p\n\
+            SFX Nl ್ ಿದೆ ್ is:|ಇರು+v+pres.3sn\n# VerbParticiple\nSFX Vc Y 3\n\
+            SFX Vc ು ಿದ್ದಾರೆ ು is:+cp|ಇರು+v+pres.3p\nSFX Vc ು ಿದ್ದರು ು is:+cp|ಇರು+v+past.3p\n\
+            SFX Vc ು ಿದೆ ು is:+cp|ಇರು+v+pres.3sn\n\
+            # Verb\nSFX Vb Y 2\nSFX Vb ು ಲಿದ್ದಾರೆ ು is:+inf|ಇರು+v+pres.3p\n\
+            SFX Vb ು ದಿದ್ದರು ು is:+neg.cp|ಇರು+v+past.3p\n";
+        let source = DicSource {
+            name: "test",
+            text: "6\nಬಂದ್/Nl po:n\nಡಾಕ್ಟರ್/Nl po:n\nಬಂದು/Vc st:ಬರು po:v\n\
+                ಕಾಣು/Vb po:v\nಕಾಣಲ್/Nl po:n\nಕಾಣದ್/Nl po:n\n",
+        };
+        let s = compile(aff, &[source], None, Options::default()).unwrap();
+        let readings = |word: &str| -> Vec<String> {
+            s.analyze(word).iter().map(ToString::to_string).collect()
+        };
+        assert_eq!(readings("ಬಂದಿದ್ದಾರೆ"), ["ಬರು+v+cp|ಇರು+v+pres.3p"]);
+        assert_eq!(readings("ಬಂದಿದ್ದರು"), ["ಬರು+v+cp|ಇರು+v+past.3p"]);
+        assert_eq!(readings("ಡಾಕ್ಟರಿದ್ದಾರೆ"), ["ಡಾಕ್ಟರ್+n|ಇರು+v+pres.3p"]);
+        assert_eq!(readings("ಬಂದಿದೆ").len(), 2);
+        assert_eq!(readings("ಕಾಣಲಿದ್ದಾರೆ"), ["ಕಾಣು+v+inf|ಇರು+v+pres.3p"]);
+        assert_eq!(readings("ಕಾಣದಿದ್ದರು"), ["ಕಾಣು+v+neg.cp|ಇರು+v+past.3p"]);
+    }
+
+    #[test]
+    fn addressing_people_is_the_last_reading() {
+        let aff = "SET UTF-8\nFLAG long\n# Noun(Boy)\nSFX Nm Y 1\nSFX Nm 0 ರೆ . is:+pl+voc\n";
+        let source = DicSource {
+            name: "test",
+            text: "3\nಸಕ್ಕ/Nm po:n\nಸಕ್ಕರೆ po:n\nಮಾನ್ಯ/Nm po:n\n",
+        };
+        let s = compile(aff, &[source], None, Options::default()).unwrap();
+        let readings = |word: &str| -> Vec<String> {
+            s.analyze(word).iter().map(ToString::to_string).collect()
+        };
+        assert_eq!(readings("ಸಕ್ಕರೆ"), ["ಸಕ್ಕರೆ+n"]);
+        assert_eq!(readings("ಮಾನ್ಯರೆ"), ["ಮಾನ್ಯ+n+pl+voc"]);
+    }
+
+    #[test]
     fn counts_give_frequencies() {
         let counts = "# test\nಮರವನ್ನು\t10\nಮರ\t5\nಕಾಡನ್ನು\t2\nಗಗಗ\t7\n";
         let s = compile(

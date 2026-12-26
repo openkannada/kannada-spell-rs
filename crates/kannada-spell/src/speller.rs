@@ -152,6 +152,33 @@ impl std::fmt::Display for Analysis {
     }
 }
 
+/// Drops "they are a strike" from ಬಂದಿದ್ದಾರೆ, "they have come": ಇದ್ದಾರೆ and ಇದ್ದರು are said of people,
+/// and the verb is meant wherever it fits, as in ಬರಲಿದ್ದಾರೆ, "they will come", and ಕಾಣದಿದ್ದರು,
+/// "they did not see".
+fn drop_nouns_as_people(found: &mut Vec<Analysis>) {
+    let people = |a: &Analysis, pos: &str, forms: &[&str]| {
+        a.pos == pos
+            && a.tags.split_once("|ಇರು+v").is_some_and(|(form, is)| {
+                forms.contains(&form) && matches!(is, "+pres.3p" | "+past.3p")
+            })
+    };
+    if found
+        .iter()
+        .any(|a| people(a, "v", &["+cp", "+inf", "+neg.cp"]))
+    {
+        found.retain(|a| !people(a, "n", &[""]));
+    }
+}
+
+/// Drops "sugar" as people addressed: ರೆ also ends ಸಕ್ಕರೆ, "sugar", and ಅಂದರೆ, "that is", and any
+/// other reading is the likelier one.
+fn drop_unlikely_address(found: &mut Vec<Analysis>) {
+    let address = |a: &Analysis| a.tags.ends_with("+voc");
+    if !found.iter().all(address) {
+        found.retain(|a| !address(a));
+    }
+}
+
 /// How a word split: an entry, the strip its base took, and the rule, or none for the bare stem.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) struct Split {
@@ -493,6 +520,8 @@ impl Speller {
             false
         });
         let mut out: Vec<Analysis> = splits.into_iter().map(|s| self.reading(&k, s)).collect();
+        drop_nouns_as_people(&mut out);
+        drop_unlikely_address(&mut out);
         out.sort();
         out.dedup();
         out
