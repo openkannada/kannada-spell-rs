@@ -22,6 +22,9 @@ for (const word of ["ತಹಶೀಲ್ದಾರ್", "ತಹಸೀಲ್ದಾ�
 for (const word of ["ಹೊರಟು", "ಮಾಡುವಂತಿಲ್ಲ", "ಬಿಟ್ಟುಕೊಟ್ಟಿದೆ", "ಅಣ್ಣಂದಿರ", "ನಾನಿಲ್ಲ", "ಹಾಕಿಕೊಳ್ಳಲಾಯಿತು"]) {
   assert.equal(speller.check(word), true, `everyday word ${word}`);
 }
+for (const word of ["ಮಾನ್ಯರೆ", "ಶಾಖಾ", "ಬೇಕಾದದ್ದು", "ವಾಸವಾಗಿದ್ದೀರಿ", "ಕ್ಷೇಮವಾಗಿದ್ದೇವೆ", "ಕ್ಷೇಮವಾಗಿದ್ದೀರೆಂದು"]) {
+  assert.equal(speller.check(word), true, `letter word ${word}`);
+}
 for (const word of ["ಹೊರಡಿದ", "ಅಣ್ಣಂದಿರಿನ", "ಸಾಧ್ಯತೆಯಿು"]) {
   assert.equal(speller.check(word), false, `malformed word ${word}`);
 }

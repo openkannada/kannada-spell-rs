@@ -551,6 +551,21 @@ mod tests {
     }
 
     #[test]
+    fn addressing_people_is_the_last_reading() {
+        let aff = "SET UTF-8\nFLAG long\n# Noun(Boy)\nSFX Nm Y 1\nSFX Nm 0 ರೆ . is:+pl+voc\n";
+        let source = DicSource {
+            name: "test",
+            text: "3\nಸಕ್ಕ/Nm po:n\nಸಕ್ಕರೆ po:n\nಮಾನ್ಯ/Nm po:n\n",
+        };
+        let s = compile(aff, &[source], None, Options::default()).unwrap();
+        let readings = |word: &str| -> Vec<String> {
+            s.analyze(word).iter().map(ToString::to_string).collect()
+        };
+        assert_eq!(readings("ಸಕ್ಕರೆ"), ["ಸಕ್ಕರೆ+n"]);
+        assert_eq!(readings("ಮಾನ್ಯರೆ"), ["ಮಾನ್ಯ+n+pl+voc"]);
+    }
+
+    #[test]
     fn counts_give_frequencies() {
         let counts = "# test\nಮರವನ್ನು\t10\nಮರ\t5\nಕಾಡನ್ನು\t2\nಗಗಗ\t7\n";
         let s = compile(

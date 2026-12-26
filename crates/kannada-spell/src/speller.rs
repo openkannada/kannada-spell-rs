@@ -170,6 +170,15 @@ fn drop_nouns_as_people(found: &mut Vec<Analysis>) {
     }
 }
 
+/// Drops "sugar" as people addressed: ರೆ also ends ಸಕ್ಕರೆ, "sugar", and ಅಂದರೆ, "that is", and any
+/// other reading is the likelier one.
+fn drop_unlikely_address(found: &mut Vec<Analysis>) {
+    let address = |a: &Analysis| a.tags.ends_with("+voc");
+    if !found.iter().all(address) {
+        found.retain(|a| !address(a));
+    }
+}
+
 /// How a word split: an entry, the strip its base took, and the rule, or none for the bare stem.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) struct Split {
@@ -512,6 +521,7 @@ impl Speller {
         });
         let mut out: Vec<Analysis> = splits.into_iter().map(|s| self.reading(&k, s)).collect();
         drop_nouns_as_people(&mut out);
+        drop_unlikely_address(&mut out);
         out.sort();
         out.dedup();
         out
