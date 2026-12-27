@@ -34,12 +34,12 @@ The share of running words accepted. The engine and Hunspell accept the same wor
 
 | Checker | Wikipedia, held out: tokens | types seen 5+ times | Wikisource: tokens | types seen 5+ times |
 | --- | --- | --- | --- | --- |
-| This engine | 90.2% | 91.7% | 86.5% | 80.1% |
-| Hunspell with the same files (`kn_IN`, `kn_IN-wikipedia` and `kn_IN-government`) | 90.2% | 91.7% | 86.5% | 80.1% |
+| This engine | 90.2% | 91.7% | 86.6% | 80.2% |
+| Hunspell with the same files (`kn_IN`, `kn_IN-wikipedia` and `kn_IN-government`) | 90.2% | 91.7% | 86.6% | 80.2% |
 | Fedora `hunspell-kn` 1.0.3 (2009) | 65.7% | 40.0% | 58.1% | 17.9% |
 | [kn-hunspell](https://github.com/mgharish/kn-hunspell) (2013) | 49.4% | 30.1% | 48.2% | 20.8% |
 
-Wikipedia: 2,201,300 tokens, 331,936 word types. Wikisource: 8,126,242 tokens, 1,115,671 types, all of its main-namespace text: transcribed books and documents. This run does not separate pages by their proofreading status. The words rejected most often are names and loanwords (ಬ್ಯಾಪ್ಟಿಸಮ್, ಮಿನ್ನಿಯಾಪೋಲಿಸ್), abbreviations cut off at a period (ಮಿ, ಪ್ರ), Old Kannada in Wikisource (ಆಗಳ್, ಕೇಳ್ದು), and real misspellings in the text (ಹಾಗು, ವಿರುದ್ದ, ಪುರ್ಣ). None is a missing suffix chain, so the false-flag rate on Wikisource, 13.6% of tokens, is a matter of words the lexicon lacks, and of genuine errors in the text.
+Wikipedia: 2,201,300 tokens, 331,936 word types. Wikisource: 8,126,242 tokens, 1,115,671 types, all of its main-namespace text: transcribed books and documents. This run does not separate pages by their proofreading status. The words rejected most often are names and loanwords (ಬ್ಯಾಪ್ಟಿಸಮ್, ಮಿನ್ನಿಯಾಪೋಲಿಸ್), abbreviations cut off at a period (ಮಿ, ಪ್ರ), Old Kannada in Wikisource (ಆಗಳ್, ಕೇಳ್ದು), and real misspellings in the text (ಹಾಗು, ವಿರುದ್ದ, ಪುರ್ಣ). None is a missing suffix chain, so the false-flag rate on Wikisource, 13.4% of tokens, is a matter of words the lexicon lacks, and of genuine errors in the text.
 
 ### Suggestions
 
@@ -48,10 +48,10 @@ Each set pairs a correct held-out word with 1 misspelling of it. A checker is sc
 | Set | Checker | Misspellings accepted | First | Top 5 |
 | --- | --- | --- | --- | --- |
 | Confusion-model typos, 3,300 (`data/eval/typos-test.tsv`) | This engine | 2.3% | **95.4%** | **98.5%** |
-| | Hunspell, same files | 2.3% | 80.8% | 92.7% |
+| | Hunspell, same files | 2.3% | 80.8% | 92.5% |
 | | `hunspell-kn` 1.0.3 | 0.1% | 46.9% | 53.7% |
-| kannada-spell's confusions, 5,000 | This engine | 4.2% | **99.8%** | **100.0%** |
-| | Hunspell, same files | 4.2% | 82.5% | 97.4% |
+| kannada-spell's confusions, 5,000 | This engine | 4.0% | **99.8%** | **100.0%** |
+| | Hunspell, same files | 4.0% | 82.5% | 97.3% |
 | | `hunspell-kn` 1.0.3 | 0.1% | 69.7% | 83.8% |
 | kannada-spell's typing slips, 5,000 | This engine | 3.5% | **85.0%** | **97.3%** |
 | | Hunspell, same files | 3.5% | 69.7% | 96.2% |
@@ -69,9 +69,9 @@ The confusion-model set has 300 misspellings of each of 11 kinds, made by `kanna
 | Retroflex and dental | ಹಿಡಿಡುಕೊಂಡರು | 100.0% / 100.0% | 64.1% / 92.8% | 51.6% / 67.0% |
 | Anusvara and nasal | ಸಮ್ದರ್ಶನ | 100.0% / 100.0% | 100.0% / 100.0% | 41.2% / 45.1% |
 | ೃ and ರು | ಅದರುಷ್ಟ | 97.3% / 100.0% | 100.0% / 100.0% | 15.5% / 16.6% |
-| Arkavattu dropped or moved | ನಿಮಾಣದಲ್ಲಿ, ಧಮ್ರ | 98.4% / 99.5% | 70.3% / 82.4% | 57.7% / 62.1% |
-| Typing slip | ಔಷಧಧ | 81.2% / 95.0% | 66.9% / 93.4% | 58.2% / 69.2% |
-| 2 errors | ಉಳಿದುಕೊಮ್ಢು | 75.0% / 89.7% | 44.6% / 52.2% | 25.4% / 26.5% |
+| Arkavattu dropped or moved | ನಿಮಾಣದಲ್ಲಿ, ಧಮ್ರ | 98.4% / 99.5% | 70.3% / 81.9% | 57.7% / 62.1% |
+| Typing slip | ಔಷಧಧ | 81.7% / 95.0% | 67.2% / 92.8% | 58.2% / 69.2% |
+| 2 errors | ಉಳಿದುಕೊಮ್ಢು | 74.6% / 89.7% | 44.3% / 51.9% | 25.4% / 26.5% |
 
 ZWJ and ZWNJ are not a kind here: the engine normalizes them away (and Hunspell's `IGNORE` drops them), so a joiner never makes a word wrong.
 
@@ -88,7 +88,7 @@ What each part adds, on the confusion-model set:
 | Everything | 95.4% | 98.5% |
 | Without the stem walk that keeps the suffix | 95.0% | 98.0% |
 | Without the suffixes of a known stem | 95.2% | 98.2% |
-| Without the walk of counted words | 93.3% | 96.1% |
+| Without the walk of counted words | 93.4% | 96.1% |
 | Without frequency ranking | 91.5% | 97.7% |
 
 The counted-word walk alone does most of the work; the 2 morphology-aware sources rescue inflected forms too rare to be counted. The tests also ablate each rule of the distance, the search and the compiler: removing any of 28 rules makes a test fail.
@@ -97,14 +97,14 @@ The counted-word walk alone does most of the work; the 2 morphology-aware source
 
 | Measure | Result |
 | --- | --- |
-| Check, per word, all 331,936 held-out types | 3.3 µs mean, 6.2 µs p95 |
+| Check, per word, all 331,936 held-out types | 3.1 µs mean, 6.1 µs p95 |
 | Check, criterion, 5 correct words | 17 µs for all 5 |
-| Suggest, per misspelling, the 2,000 scored | 13 to 28 ms mean, 12 to 17 ms median, 56 to 85 ms p95, across runs |
+| Suggest, per misspelling, the 2,000 scored | 13 to 28 ms mean, 11 to 17 ms median, 56 to 85 ms p95, across runs |
 | Suggest, criterion, single words | 8 ms (ವಿರುದ್ದ) to 24 ms (ವಿಶ್ವವಿದ್ಯಾಲಯಧಲ್ಲಿ) |
-| Load the speller | 87 ms |
-| WebAssembly in Node 24: check, suggest, load | 3.9 µs, 22 ms, 155 ms |
+| Load the speller | 97 ms |
+| WebAssembly in Node 24: check, suggest, load | 3.5 µs, 21 ms, 162 ms |
 
-These were taken on a 10-core Apple Silicon Mac shared with other jobs, at load averages of 35 to 140, where timings varied by 2 times from run to run. Hunspell with the same files took 10 to 84 ms per suggestion in the same runs. The CI job measures on a GitHub-hosted Ubuntu runner with nothing else running (`scripts/speed-check.sh`, 300 test misspellings; these figures are from commit b54590f, before the last fix to the search, which finds a few more candidates):
+These were taken on a 10-core Apple Silicon Mac shared with other jobs, at load averages of 35 to 140, where timings varied by 2 times from run to run, except the 2 load times and the WebAssembly times, which are medians of 5 runs at load averages of 4 to 8. Hunspell with the same files took 10 to 84 ms per suggestion in the same runs. The CI job measures on a GitHub-hosted Ubuntu runner with nothing else running (`scripts/speed-check.sh`, 300 test misspellings; these figures are from commit b54590f, before the last fix to the search, which finds a few more candidates):
 
 | On the CI runner | Mean | Median | p95 |
 | --- | --- | --- | --- |
@@ -120,16 +120,16 @@ Checking is far under the 1 ms goal. Suggesting meets the 10 ms goal for the med
 | --- | --- | --- | --- |
 | `kannada_spell_wasm_bg.wasm` | 386 KB | 170 KB | |
 | `kannada_spell_wasm.js` | 14 KB | 4 KB | |
-| `kn_IN.kspell`, the full speller | 8.1 MB | 2.7 MB | 2.24 MB |
-| `kn_IN-web.kspell`, for the web | 7.3 MB | 2.15 MB | 1.79 MB |
+| `kn_IN.kspell`, the full speller | 9.2 MB | 2.8 MB | 2.33 MB |
+| `kn_IN-web.kspell`, for the web | 8.3 MB | 2.24 MB | 1.84 MB |
 
-A speller holds the stems and their bases (192,222 keys, about 0.8 MB gzipped), the rules, and the counted words with their frequencies. The full speller counts the 239,627 correct words seen 3 or more times; the web speller only the 111,590 seen 10 or more times. On the sets above the web speller scores within 0.2 points of the full one: 95.2% and 98.4% on the confusion-model typos, 99.8% and 100.0% on the confusions, 85.2% and 97.5% on the slips. Frequencies are stored as powers of 1.25, which costs nothing measurable; powers of 2 saved 45 KB and cost 0.5 points.
+A speller holds the stems and their bases (192,237 keys, about 0.8 MB gzipped), the rules, and the counted words with their frequencies. The full speller counts the 239,892 correct words seen 3 or more times; the web speller only the 111,630 seen 10 or more times. On the sets above the web speller scores within 0.2 points of the full one: 95.2% and 98.4% on the confusion-model typos, 99.8% and 100.0% on the confusions, 85.2% and 97.5% on the slips. Frequencies are stored as powers of 1.25, which costs nothing measurable; powers of 2 saved 45 KB and cost 0.5 points.
 
 ## How it works
 
 ### The lexicon and analysis
 
-The stems, their inflection classes and the suffix rules come from [kannada-spell](https://github.com/openkannada/kannada-spell), whose kannada-morph crate describes Kannada noun and verb inflection once, as paradigms with sandhi rules, and writes them as a Hunspell dictionary: 173,678 stems and 75,346 suffix rules in 18 classes. This engine compiles those files; it does not describe inflection a second time.
+The stems, their inflection classes and the suffix rules come from [kannada-spell](https://github.com/openkannada/kannada-spell), whose kannada-morph crate describes Kannada noun and verb inflection once, as paradigms with sandhi rules, and writes them as a Hunspell dictionary: 173,695 stems and 104,768 suffix rules in 18 classes. This engine compiles those files; it does not describe inflection a second time.
 
 Each stem is stored in a finite-state map (the [`fst`](https://crates.io/crates/fst) crate) under every base a rule makes of it: ಕಾಡು is stored as ಕಾಡು and, for the suffixes that drop its ು, as ಕಾಡ. The suffixes are in a second map, keyed by their bytes reversed, so 1 pass over the end of a word finds every suffix it could end in. A word is checked by trying each such split: is the rest a stored base, and does a rule of that stem's class join them? The answer comes with its reading (ಮರ+n+pl+loc), and `kannada-spell analyze` prints every reading.
 
@@ -165,7 +165,7 @@ ZWJ and ZWNJ cost nothing: normalization removes them before any comparison. A s
 
 1. The suffix is right and the stem is wrong (ಮಾರಗಳಲ್ಲಿ): 1 walk of the stems with the whole word. Each column of the distance table is a prefix of the word, so wherever the word could split into a base and a suffix, that column prices the stem found against the base, and the suggestion keeps the writer's suffix.
 2. The stem is right and the suffix is wrong (ಮರಗಳಲ್ಲು): the forms of each stem of 2 or more aksharas that the word starts with.
-3. Everything else: a walk of the 239,627 correct words seen 3 or more times in the training text.
+3. Everything else: a walk of the 239,892 correct words seen 3 or more times in the training text.
 
 Every candidate is a word the speller accepts. They are ranked by edit cost plus 0.08 times the negative log of their frequency, a weight chosen on misspellings of training-split words. A form too rare to be counted gets an estimate from its stem's and its suffix's frequencies. The affix file can name the words a whole misspelling gets first, as Hunspell's anchored `REP ^miss$ word` rules do; kannada-spell uses them so that ತಹಸಿಲ್ದಾರ್ and its neighbors get the standard ತಹಶೀಲ್ದಾರ್ first and the accepted ತಹಸೀಲ್ದಾರ್ second.
 
