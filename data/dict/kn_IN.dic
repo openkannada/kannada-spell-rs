@@ -1,4 +1,4 @@
-144509
+144518
 ಅ po:n
 ಅ po:x
 ಅಂ po:n
@@ -19221,12 +19221,21 @@
 ಇಲ್ಲತೆ/Ne po:n
 ಇಲ್ಲದ st:ಇರು po:v is:+rel.neg
 ಇಲ್ಲದಂತೆ st:ಇರು po:v is:+rel.neg+sim
+ಇಲ್ಲದಿದ್ದ st:ಇರು po:v is:+neg.cp|ಇರು+v+rel.past
 ಇಲ್ಲದಿದ್ದರೂ st:ಇರು po:v is:+neg.cp|ಇರು+v+conc
 ಇಲ್ಲದಿದ್ದರೆ st:ಇರು po:v is:+neg.cp|ಇರು+v+cond
+ಇಲ್ಲದಿದ್ದಲ್ಲಿ st:ಇರು po:v is:+neg.cp|ಇರು+v+cond.loc
 ಇಲ್ಲದಿದ್ದಾಗ st:ಇರು po:v is:+neg.cp|ಇರು+v+when
+ಇಲ್ಲದಿರಬಹುದಂತೆ st:ಇರು po:v is:+neg.cp|ಇರು+v+perm+hearsay
+ಇಲ್ಲದಿರಬಹುದಾ st:ಇರು po:v is:+neg.cp|ಇರು+v+perm+q
+ಇಲ್ಲದಿರಬಹುದು st:ಇರು po:v is:+neg.cp|ಇರು+v+perm
+ಇಲ್ಲದಿರಬಹುದೋ st:ಇರು po:v is:+neg.cp|ಇರು+v+perm+doubt
 ಇಲ್ಲದಿರುವ st:ಇರು po:v is:+neg.cp|ಇರು+v+rel.npst
+ಇಲ್ಲದಿರುವುದರಿಂದ st:ಇರು po:v is:+neg.cp|ಇರು+v+vn+ins
 ಇಲ್ಲದಿರುವುದು st:ಇರು po:v is:+neg.cp|ಇರು+v+vn
 ಇಲ್ಲದೆ st:ಇರು po:v is:+neg.cp
+ಇಲ್ಲದೆಯೂ st:ಇರು po:v is:+neg.cp+also
+ಇಲ್ಲದೆಯೇ st:ಇರು po:v is:+neg.cp+emph
 ಇಲ್ಲದೇ st:ಇರು po:v is:+neg.cp
 ಇಲ್ಲಮೆ/Ne po:n
 ಇಲ್ಲವಂತೆ st:ಇರು po:v is:+neg+hearsay
