@@ -22,7 +22,7 @@ for (const word of ["ತಹಶೀಲ್ದಾರ್", "ತಹಸೀಲ್ದಾ�
 for (const word of ["ಹೊರಟು", "ಮಾಡುವಂತಿಲ್ಲ", "ಬಿಟ್ಟುಕೊಟ್ಟಿದೆ", "ಅಣ್ಣಂದಿರ", "ನಾನಿಲ್ಲ", "ಹಾಕಿಕೊಳ್ಳಲಾಯಿತು"]) {
   assert.equal(speller.check(word), true, `everyday word ${word}`);
 }
-for (const word of ["ಮಾನ್ಯರೆ", "ಶಾಖಾ", "ಬೇಕಾದದ್ದು", "ವಾಸವಾಗಿದ್ದೀರಿ", "ಕ್ಷೇಮವಾಗಿದ್ದೇವೆ", "ಕ್ಷೇಮವಾಗಿದ್ದೀರೆಂದು"]) {
+for (const word of ["ಮಾನ್ಯರೇ", "ಶಾಖಾ", "ಬೇಕಾದದ್ದು", "ವಾಸವಾಗಿದ್ದೀರಿ", "ಕ್ಷೇಮವಾಗಿದ್ದೇವೆ", "ಕ್ಷೇಮವಾಗಿದ್ದೀರೆಂದು"]) {
   assert.equal(speller.check(word), true, `letter word ${word}`);
 }
 for (const word of ["ಯತ್ನಿಸಿದನಾದರೂ", "ಮಾಡಿದರೇನು", "ಮಾಡಿತೆಂದರೆ", "ಧರ್ಮವೆಂದರೇನು", "ಕತ್ತಲಾದರೇನು"]) {
@@ -34,6 +34,8 @@ for (const word of ["ಪ್ರದೀಪನು", "ದಸರಾದಂತೆ", "ನ
 for (const word of ["ಹೊರಡಿದ", "ಅಣ್ಣಂದಿರಿನ", "ಸಾಧ್ಯತೆಯಿು"]) {
   assert.equal(speller.check(word), false, `malformed word ${word}`);
 }
+assert.equal(speller.check("ಮಾನ್ಯರೆ"), false, "the greeting is ಮಾನ್ಯರೇ");
+assert.ok(speller.suggest("ಮಾನ್ಯರೆ", 5).includes("ಮಾನ್ಯರೇ"));
 assert.equal(speller.check("ನಗನು"), false, "a jewel, ನಗ, takes no person's endings");
 assert.equal(speller.check("ಪ್ರೊಕ್ಯೂರಮೆಂಟ"), false, "font conversion damage stays out");
 assert.equal(speller.suggest("ಮರಗಳಲ್ಲೀ", 5)[0], "ಮರಗಳಲ್ಲಿ");

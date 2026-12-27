@@ -48,10 +48,10 @@ Each set pairs a correct held-out word with 1 misspelling of it. A checker is sc
 | Set | Checker | Misspellings accepted | First | Top 5 |
 | --- | --- | --- | --- | --- |
 | Confusion-model typos, 3,300 (`data/eval/typos-test.tsv`) | This engine | 2.3% | **95.4%** | **98.5%** |
-| | Hunspell, same files | 2.3% | 80.8% | 92.8% |
+| | Hunspell, same files | 2.3% | 80.8% | 92.7% |
 | | `hunspell-kn` 1.0.3 | 0.1% | 46.9% | 53.7% |
 | kannada-spell's confusions, 5,000 | This engine | 4.1% | **99.8%** | **100.0%** |
-| | Hunspell, same files | 4.1% | 82.4% | 97.4% |
+| | Hunspell, same files | 4.1% | 82.5% | 97.4% |
 | | `hunspell-kn` 1.0.3 | 0.2% | 69.7% | 83.8% |
 | kannada-spell's typing slips, 5,000 | This engine | 3.6% | **85.0%** | **97.3%** |
 | | Hunspell, same files | 3.6% | 69.7% | 96.2% |
@@ -69,8 +69,8 @@ The confusion-model set has 300 misspellings of each of 11 kinds, made by `kanna
 | Retroflex and dental | ಹಿಡಿಡುಕೊಂಡರು | 100.0% / 100.0% | 64.1% / 92.8% | 51.6% / 67.0% |
 | Anusvara and nasal | ಸಮ್ದರ್ಶನ | 100.0% / 100.0% | 100.0% / 100.0% | 41.2% / 45.1% |
 | ೃ and ರು | ಅದರುಷ್ಟ | 97.3% / 100.0% | 100.0% / 100.0% | 15.5% / 16.6% |
-| Arkavattu dropped or moved | ನಿಮಾಣದಲ್ಲಿ, ಧಮ್ರ | 98.4% / 99.5% | 70.3% / 83.0% | 57.7% / 62.1% |
-| Typing slip | ಔಷಧಧ | 81.2% / 95.0% | 66.3% / 93.4% | 58.2% / 69.2% |
+| Arkavattu dropped or moved | ನಿಮಾಣದಲ್ಲಿ, ಧಮ್ರ | 98.4% / 99.5% | 70.3% / 82.4% | 57.7% / 62.1% |
+| Typing slip | ಔಷಧಧ | 81.2% / 95.0% | 66.9% / 93.4% | 58.2% / 69.2% |
 | 2 errors | ಉಳಿದುಕೊಮ್ಢು | 75.0% / 89.7% | 44.6% / 52.2% | 25.4% / 26.5% |
 
 ZWJ and ZWNJ are not a kind here: the engine normalizes them away (and Hunspell's `IGNORE` drops them), so a joiner never makes a word wrong.
@@ -123,13 +123,13 @@ Checking is far under the 1 ms goal. Suggesting meets the 10 ms goal for the med
 | `kn_IN.kspell`, the full speller | 7.8 MB | 2.6 MB | 2.22 MB |
 | `kn_IN-web.kspell`, for the web | 6.9 MB | 2.11 MB | 1.77 MB |
 
-A speller holds the stems and their bases (192,326 keys, about 0.8 MB gzipped), the rules, and the counted words with their frequencies. The full speller counts the 239,042 correct words seen 3 or more times; the web speller only the 111,547 seen 10 or more times. On the sets above the web speller scores within 0.2 points of the full one: 95.2% and 98.4% on the confusion-model typos, 99.8% and 100.0% on the confusions, 85.2% and 97.5% on the slips. Frequencies are stored as powers of 1.25, which costs nothing measurable; powers of 2 saved 45 KB and cost 0.5 points.
+A speller holds the stems and their bases (192,325 keys, about 0.8 MB gzipped), the rules, and the counted words with their frequencies. The full speller counts the 239,019 correct words seen 3 or more times; the web speller only the 111,542 seen 10 or more times. On the sets above the web speller scores within 0.2 points of the full one: 95.2% and 98.4% on the confusion-model typos, 99.8% and 100.0% on the confusions, 85.2% and 97.5% on the slips. Frequencies are stored as powers of 1.25, which costs nothing measurable; powers of 2 saved 45 KB and cost 0.5 points.
 
 ## How it works
 
 ### The lexicon and analysis
 
-The stems, their inflection classes and the suffix rules come from [kannada-spell](https://github.com/openkannada/kannada-spell), whose kannada-morph crate describes Kannada noun and verb inflection once, as paradigms with sandhi rules, and writes them as a Hunspell dictionary: 173,679 stems and 75,348 suffix rules in 18 classes. This engine compiles those files; it does not describe inflection a second time.
+The stems, their inflection classes and the suffix rules come from [kannada-spell](https://github.com/openkannada/kannada-spell), whose kannada-morph crate describes Kannada noun and verb inflection once, as paradigms with sandhi rules, and writes them as a Hunspell dictionary: 173,678 stems and 75,346 suffix rules in 18 classes. This engine compiles those files; it does not describe inflection a second time.
 
 Each stem is stored in a finite-state map (the [`fst`](https://crates.io/crates/fst) crate) under every base a rule makes of it: ಕಾಡು is stored as ಕಾಡು and, for the suffixes that drop its ು, as ಕಾಡ. The suffixes are in a second map, keyed by their bytes reversed, so 1 pass over the end of a word finds every suffix it could end in. A word is checked by trying each such split: is the rest a stored base, and does a rule of that stem's class join them? The answer comes with its reading (ಮರ+n+pl+loc), and `kannada-spell analyze` prints every reading.
 
@@ -165,7 +165,7 @@ ZWJ and ZWNJ cost nothing: normalization removes them before any comparison. A s
 
 1. The suffix is right and the stem is wrong (ಮಾರಗಳಲ್ಲಿ): 1 walk of the stems with the whole word. Each column of the distance table is a prefix of the word, so wherever the word could split into a base and a suffix, that column prices the stem found against the base, and the suggestion keeps the writer's suffix.
 2. The stem is right and the suffix is wrong (ಮರಗಳಲ್ಲು): the forms of each stem of 2 or more aksharas that the word starts with.
-3. Everything else: a walk of the 239,042 correct words seen 3 or more times in the training text.
+3. Everything else: a walk of the 239,019 correct words seen 3 or more times in the training text.
 
 Every candidate is a word the speller accepts. They are ranked by edit cost plus 0.08 times the negative log of their frequency, a weight chosen on misspellings of training-split words. A form too rare to be counted gets an estimate from its stem's and its suffix's frequencies. The affix file can name the words a whole misspelling gets first, as Hunspell's anchored `REP ^miss$ word` rules do; kannada-spell uses them so that ತಹಸಿಲ್ದಾರ್ and its neighbors get the standard ತಹಶೀಲ್ದಾರ್ first and the accepted ತಹಸೀಲ್ದಾರ್ second.
 
